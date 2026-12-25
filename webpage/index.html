@@ -21,27 +21,10 @@
   <main>
     <section id="med" class="page active">
       <h2>ตรวจสอบยา</h2>
-      <div class="medModeBtns">
-        <button class="medMode active" id="modePhoto">ค้นจากรูปยา</button>
-        <button class="medMode" id="modeName">ค้นจากชื่อยา</button>
-      </div>
-
-      <div id="medPhotoView" class="medView active">
-        <p>ถ่ายรูปหรือเลือกรูปยา ระบบจะค้นหาให้เองโดยไม่ต้องพิมพ์ชื่อ (วางยาไว้กลางภาพใต้แสงสว่าง)</p>
-        <div class="medBtns">
-          <label>ถ่ายรูปกล้อง<input type="file" id="medCamera" accept="image/*" capture="environment" hidden></label>
-          <label>เลือกรูปจากเครื่อง<input type="file" id="medPhoto" accept="image/*" hidden></label>
-        </div>
-        <img id="medPreview" alt="รูปยา" hidden>
-        <p id="medResult"></p>
-      </div>
-
-      <div id="medNameView" class="medView">
-        <p>พิมพ์ชื่อยาอย่างเดียว เพื่อดูสรรพคุณและวิธีใช้</p>
-        <input type="text" id="medName" placeholder="เช่น พาราเซตามอล หรือ paracetamol">
-        <button id="medSearchBtn">ค้นหา</button>
-        <p id="medNameResult"></p>
-      </div>
+      <p>พิมพ์ชื่อยา เพื่อดูสรรพคุณและวิธีใช้</p>
+      <input type="text" id="medName" placeholder="เช่น พาราเซตามอล หรือ paracetamol">
+      <button id="medSearchBtn">ค้นหา</button>
+      <p id="medNameResult"></p>
 
       <p class="disclaim">ข้อมูลยาอ้างอิงจากสำนักงานคณะกรรมการอาหารและยา กระทรวงสาธารณะสุข (<a href="https://www.fda.moph.go.th" target="_blank" rel="noopener">www.fda.moph.go.th</a>) เป็นข้อมูลเบื้องต้น โปรดปรึกษาเภสัชกรก่อนใช้ยา</p>
     </section>
@@ -56,14 +39,37 @@
 
     <section id="hosp" class="page">
       <h2>โรงพยาบาลใกล้ฉัน</h2>
-      <p>กรอกที่อยู่หรือชื่อจังหวัดที่คุณอยู่ ระบบจะหาโรงพยาบาลใกล้คุณ (ครอบคลุมทั่วประเทศ)</p>
-      <input type="text" id="myAddress" placeholder="เช่น เชียงใหม่, ขอนแก่น, หาดใหญ่">
-      <button id="findHospBtn">หาโรงพยาบาลใกล้ฉัน</button>
+      <p>พิมพ์ชื่อตำบล อำเภอ หรือจังหวัด ระบบจะค้นโรงพยาบาลและคลินิกใกล้ที่นั่นจากแผนที่ OpenStreetMap (ครอบคลุมทั่วประเทศ)</p>
+      <input type="text" id="myAddress" placeholder="เช่น เชียงใหม่, ขอนแก่น, หาดใหญ่, บ้านนา ตำบล...">
+      <div class="btnRow">
+        <button id="findHospBtn">หาโรงพยาบาลใกล้ที่นี่</button>
+        <button id="gpsHospBtn" class="outline">ใช้ตำแหน่งของฉัน (GPS)</button>
+      </div>
       <p id="hospNote"></p>
       <ul id="hospList"></ul>
       <p>โทรฉุกเฉินทั่วประเทศ 1669</p>
+      <p class="disclaim">ข้อมูลสถานพยาบาลมาจากแผนที่ OpenStreetMap (<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org</a>) เรียงจากใกล้ไปไกล อาจไม่ครบทุกแห่ง</p>
     </section>
+
   </main>
+
+  <button id="historyBtn" aria-label="เปิดดูประวัติ">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="20" y2="12"></line>
+      <line x1="4" y1="18" x2="14" y2="18"></line>
+    </svg>
+  </button>
+  <div id="historyOverlay"></div>
+  <aside id="historyPanel">
+    <div class="historyTop">
+      <h2>ประวัติการค้นหา</h2>
+      <button id="historyCloseBtn" aria-label="ปิด">✕</button>
+    </div>
+    <p class="historyHint">บันทึกการใช้งานรอบนี้ไว้ดูย้อนหลัง (จะหายเมื่อรีเฟรชหน้า)</p>
+    <button id="clearHistoryBtn">ล้างประวัติ</button>
+    <ul id="historyList"></ul>
+  </aside>
 
   <script src="script.js"></script>
 </body>

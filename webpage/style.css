@@ -83,6 +83,23 @@ button:hover {
   background: #056247;
 }
 
+.btnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+button.outline {
+  background: #ffffff;
+  color: #067a5b;
+  border: 2px solid #067a5b;
+}
+
+button.outline:hover {
+  background: #d9fdeb;
+}
+
 .tab {
   flex: 1;
   min-width: 120px;
@@ -100,29 +117,6 @@ button:hover {
 .tab.active {
   background: #067a5b;
   color: #ffffff;
-}
-
-.medBtns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 12px 0;
-}
-
-.medBtns label {
-  flex: 1;
-  min-width: 160px;
-  text-align: center;
-  background: #067a5b;
-  color: #ffffff;
-  border-radius: 10px;
-  padding: 12px 10px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.medBtns label:hover {
-  background: #056247;
 }
 
 .disclaim {
@@ -154,14 +148,6 @@ input[type="text"]:focus {
   box-shadow: 0 0 0 3px rgba(6, 122, 91, 0.2);
 }
 
-#medPreview {
-  display: block;
-  max-width: 100%;
-  border: 2px solid #d9fdeb;
-  border-radius: 12px;
-  margin: 12px 0;
-}
-
 #symptomList label {
   display: flex;
   align-items: center;
@@ -184,35 +170,6 @@ input[type="text"]:focus {
   height: 18px;
 }
 
-.medModeBtns {
-  display: flex;
-  gap: 8px;
-  margin: 12px 0;
-}
-
-.medMode {
-  flex: 1;
-  background: #ffffff;
-  color: #067a5b;
-  border: 2px solid #067a5b;
-  border-radius: 999px;
-  padding: 10px 8px;
-}
-
-.medMode.active {
-  background: #067a5b;
-  color: #ffffff;
-}
-
-.medView {
-  display: none;
-}
-
-.medView.active {
-  display: block;
-}
-
-#medResult,
 #medNameResult,
 #erResult {
   border-radius: 10px;
@@ -220,13 +177,11 @@ input[type="text"]:focus {
   margin: 14px 0 0;
 }
 
-#medResult:empty,
 #medNameResult:empty,
 #erResult:empty {
   display: none;
 }
 
-#medResult,
 #medNameResult {
   background: #eafff6;
   border-left: 6px solid #17a07a;
@@ -307,4 +262,150 @@ input[type="text"]:focus {
 
 #hospList a:hover {
   background: #056247;
+}
+
+#historyList {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+#historyList li {
+  background: #f4fff9;
+  border: 1px solid #d9fdeb;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 8px 0;
+}
+
+#historyList .empty {
+  text-align: center;
+  color: #4b7d6e;
+  background: #ffffff;
+  border: 2px dashed #9adbbd;
+}
+
+.chip {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chip-med {
+  background: #eafff6;
+  color: #067a5b;
+  border: 1px solid #9adbbd;
+}
+
+.chip-er {
+  background: #fdecea;
+  color: #b71c1c;
+  border: 1px solid #f2b8b5;
+}
+
+.chip-hosp {
+  background: #e8f0fe;
+  color: #1a56b0;
+  border: 1px solid #b9cdfa;
+}
+
+#historyList .time {
+  color: #4b7d6e;
+  font-size: 13px;
+}
+
+#historyBtn {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 60;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #067a5b;
+  border: 2px solid #067a5b;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(6, 122, 91, 0.18);
+}
+
+#historyBtn:hover {
+  background: #d9fdeb;
+}
+
+#historyOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.35);
+  display: none;
+}
+
+#historyOverlay.open {
+  display: block;
+}
+
+#historyPanel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 80;
+  width: min(320px, 85vw);
+  padding: 20px;
+  overflow-y: auto;
+  background: #ffffff;
+  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.15);
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+}
+
+#historyPanel.open {
+  transform: translateX(0);
+}
+
+.historyTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.historyTop h2 {
+  margin: 0;
+}
+
+#historyCloseBtn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: #f4fff9;
+  color: #067a5b;
+  border: 2px solid #9adbbd;
+  font-size: 18px;
+}
+
+#historyCloseBtn:hover {
+  background: #d9fdeb;
+}
+
+.historyHint {
+  font-size: 14px;
+  color: #4b7d6e;
+  margin: 10px 0;
+}
+
+#historyPanel #clearHistoryBtn {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  header {
+    padding-left: 84px;
+  }
 }
