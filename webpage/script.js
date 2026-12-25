@@ -40,129 +40,338 @@ document.getElementById("medSearchBtn").addEventListener("click", () => {
   addHistory("med", med ? "ค้นชื่อยา พบ " + med.name : "ค้นชื่อยา " + word + " ไม่พบข้อมูล");
 });
 
-// ระบบตรวจสอบอาการขั้นวิกฤต
-const symptoms = [
-  { name: "เจ็บแน่นหน้าอกรุนแรง", critical: true },
-  { name: "หายใจลำบาก หอบเฮือก", critical: true },
-  { name: "หมดสติ ไม่รู้สึกตัว", critical: true },
-  { name: "ชักกระตุก", critical: true },
-  { name: "เลือดออกมาก ห้ามเลือดไม่อยู่", critical: true },
-  { name: "พูดไม่ชัด อ่อนแรงครึ่งตัว", critical: true },
-  { name: "มีไข้", critical: false },
-  { name: "ปวดหัว", critical: false },
-  { name: "คัดจมูก น้ำมูกไหล", critical: false },
-  { name: "ท้องเสีย ปวดท้องเล็กน้อย", critical: false },
+// ระบบตรวจสอบอาการ (แสดงทุกอาการในหน้าเดียว แยกโซนฉุกเฉิน/ทั่วไป)
+const symptomZones = [
+  {
+    title: "🚨 อาการฉุกเฉิน (วิกฤต)",
+    critical: true,
+    groups: [
+      {
+        name: "หัวใจและทางเดินหายใจ",
+        items: [
+          "เจ็บแน่นหน้าอกรุนแรง ร้าวไปแขน กราม หรือหลัง",
+          "หายใจลำบาก หอบเหนื่อยมาก หรือริมฝีปาก/ปลายมือปลายเท้าเขียว",
+        ],
+      },
+      {
+        name: "สมองและระบบประสาท",
+        items: [
+          "หมดสติ ไม่รู้สึกตัว หรือเรียกไม่ตื่น",
+          "ชักกระตุก",
+          "พูดไม่ชัด ปากเบี้ยว อ่อนแรงครึ่งตัว",
+          "ไข้สูงมากร่วมกับซึม สับสน หรือคอแข็ง",
+        ],
+      },
+      {
+        name: "อาการแพ้และพิษ",
+        items: [
+          "แพ้อย่างรุนแรง หน้าบวม ปากบวม ผื่นลมพิษขึ้นเร็ว หายใจมีเสียงหวีด",
+          "ได้รับสารพิษ สารเคมี หรือกินยาเกินขนาด",
+        ],
+      },
+      {
+        name: "อุบัติเหตุและบาดเจ็บ",
+        items: [
+          "บาดเจ็บสาหัส หรือสงสัยกระดูกหักผิดรูป",
+          "ถูกไฟไหม้ น้ำร้อนลวกเป็นบริเวณกว้าง หรือถูกไฟฟ้าช็อต",
+        ],
+      },
+      {
+        name: "ท้องและการตั้งครรภ์",
+        items: ["ปวดท้องรุนแรงมาก กดเจ็บ ท้องแข็ง", "ตกเลือด หรือมีปัญหาฉุกเฉินในการตั้งครรภ์"],
+      },
+    ],
+  },
+  {
+    title: "🩺 อาการทั่วไป (ไม่เร่งด่วน)",
+    critical: false,
+    groups: [
+      {
+        name: "ไข้/ปวดหัว",
+        items: ["มีไข้ต่ำๆ ตัวร้อน", "ปวดหัว ปวดเมื่อยตามตัว", "เวียนศีรษะ หน้ามืดเล็กน้อย (ไม่หมดสติ)"],
+      },
+      {
+        name: "ทางเดินหายใจทั่วไป",
+        items: ["คัดจมูก น้ำมูกไหล เจ็บคอ ไอ"],
+      },
+      {
+        name: "ระบบทางเดินอาหาร",
+        items: ["ท้องเสีย ปวดท้องเล็กน้อย", "คลื่นไส้ อาเจียนเล็กน้อย", "แสบท้อง ท้องอืด กรดไหลย้อน"],
+      },
+      {
+        name: "ผิวหนัง/กล้ามเนื้อ",
+        items: ["ผื่นคันเล็กน้อย แมลงสัตว์กัดต่อย", "ปวดหลัง ปวดข้อ กล้ามเนื้อเคล็ด"],
+      },
+    ],
+  },
 ];
 
 const symptomList = document.getElementById("symptomList");
-symptoms.forEach((s, i) => {
-  const label = document.createElement("label");
-  const box = document.createElement("input");
-  box.type = "checkbox";
-  box.value = i;
-  label.appendChild(box);
-  label.appendChild(document.createTextNode(" " + s.name));
-  symptomList.appendChild(label);
+const allSymptoms = [];
+symptomZones.forEach((z) => {
+  const zone = document.createElement("div");
+  zone.className = "zone " + (z.critical ? "danger" : "safe");
+  const zoneTitle = document.createElement("h3");
+  zoneTitle.textContent = z.title;
+  zone.appendChild(zoneTitle);
+  z.groups.forEach((g) => {
+    const group = document.createElement("div");
+    group.className = "sgroup";
+    const gTitle = document.createElement("h4");
+    gTitle.textContent = g.name;
+    group.appendChild(gTitle);
+    g.items.forEach((item) => {
+      const i = allSymptoms.length;
+      allSymptoms.push({ name: item, critical: z.critical });
+      const label = document.createElement("label");
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.value = i;
+      label.appendChild(box);
+      label.appendChild(document.createTextNode(" " + item));
+      group.appendChild(label);
+    });
+    zone.appendChild(group);
+  });
+  symptomList.appendChild(zone);
 });
 
 const erResult = document.getElementById("erResult");
 document.getElementById("checkBtn").addEventListener("click", () => {
-  const checked = [...symptomList.querySelectorAll("input:checked")].map((b) => symptoms[Number(b.value)]);
+  const checked = [...symptomList.querySelectorAll("input:checked")].map((b) => allSymptoms[Number(b.value)]);
   if (checked.length === 0) {
     erResult.textContent = "กรุณาเลือกอาการก่อน";
     erResult.className = "";
     return;
   }
-  if (checked.some((s) => s.critical)) {
-    erResult.textContent = "อาการขั้นวิกฤต! โทร 1669 หรือไปห้องฉุกเฉินทันที";
+  const critical = checked.filter((s) => s.critical);
+  if (critical.length > 0) {
+    erResult.textContent =
+      "อาการฉุกเฉิน! โทร 1669 หรือรีบไปโรงพยาบาล/ห้องฉุกเฉินทันที (อาการขั้นวิกฤต: " +
+      critical.map((s) => s.name).join(", ") + ")";
     erResult.className = "danger";
   } else {
-    erResult.textContent = "ยังไม่ถึงขั้นวิกฤต พักผ่อนและสังเกตอาการ ถ้าแย่ลงให้ไปพบแพทย์";
+    erResult.textContent =
+      "ยังไม่ถึงขั้นฉุกเฉิน พักผ่อน ดื่มน้ำ และสังเกตอาการ ถ้าไม่ดีขึ้นใน 2-3 วันหรืออาการรุนแรงขึ้น ให้ไปพบแพทย์ที่คลินิกหรือโรงพยาบาลใกล้บ้าน";
     erResult.className = "safe";
   }
   addHistory(
     "er",
     "ตรวจอาการ: " + checked.map((s) => s.name).join(", ") + " → " +
-      (checked.some((s) => s.critical) ? "อาการขั้นวิกฤต ต้องโทร 1669" : "ยังไม่ถึงขั้นวิกฤต")
+      (critical.length > 0 ? "อาการฉุกเฉิน ต้องโทร 1669" : "ยังไม่ถึงขั้นฉุกเฉิน")
   );
 });
 
-// ระบบหาโรงพยาบาลใกล้ฉัน (ค้นสดจากแผนที่ OpenStreetMap)
+// ระบบหาโรงพยาบาลใกล้ฉัน (ดึงข้อมูลจริงจาก OpenStreetMap ไม่ต้องใช้ API Key)
 const hospList = document.getElementById("hospList");
 const hospNote = document.getElementById("hospNote");
+const findHospBtn = document.getElementById("findHospBtn");
+const nearMeBtn = document.getElementById("nearMeBtn");
 
-function renderHospitals(items, where) {
-  hospList.innerHTML = "";
-  if (items.length === 0) {
-    hospNote.textContent = "ไม่พบโรงพยาบาลหรือคลินิกแถวนั้น ลองพิมพ์ชื่ออำเภอหรือจังหวัดที่ใหญ่ขึ้น";
-    hospNote.className = "warn";
-    return;
+function showHospNote(msg, type) {
+  hospNote.textContent = msg;
+  hospNote.className = type;
+}
+
+function setHospLoading(on, msg) {
+  findHospBtn.disabled = on;
+  nearMeBtn.disabled = on;
+  if (on) showHospNote(msg, "loading");
+}
+
+// หาระยะทางแบบเส้นตรงเป็นกิโลเมตร
+function distKm(lat1, lon1, lat2, lon2) {
+  const rad = Math.PI / 180;
+  const dLat = (lat2 - lat1) * rad;
+  const dLon = (lon2 - lon1) * rad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+// ขั้นที่ 1: หาพิกัดและขอบเขตของจังหวัด/อำเภอที่พิมพ์ ด้วย Nominatim
+async function findArea(word) {
+  const url =
+    "https://nominatim.openstreetmap.org/search?format=json&countrycodes=th&accept-language=th&limit=1&q=" +
+    encodeURIComponent(word);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("net");
+  const data = await res.json();
+  return data[0] || null;
+}
+
+// ขั้นที่ 2: ค้นหาโรงพยาบาล (amenity=hospital) ด้วย Overpass API มีเซิร์ฟเวอร์สำรอง
+async function overpass(query) {
+  const servers = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+  for (const s of servers) {
+    try {
+      const res = await fetch(s, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "data=" + encodeURIComponent(query),
+      });
+      if (!res.ok) continue;
+      return await res.json();
+    } catch (e) {}
   }
-  hospNote.textContent = "พบ " + items.length + " แห่ง รอบ" + where + " เรียงจากใกล้ไปไกล";
-  hospNote.className = "info";
-  items.forEach((h) => {
+  throw new Error("net");
+}
+
+function areaQuery(area) {
+  const b = area.boundingbox.map(Number); // [ใต้, เหนือ, ตะวันตก, ตะวันออก]
+  const box = b[0] + "," + b[2] + "," + b[1] + "," + b[3];
+  return '[out:json][timeout:30];(node["amenity"="hospital"](' + box + ');way["amenity"="hospital"](' + box + '););out center;';
+}
+
+function aroundQuery(me, radius) {
+  const around = "around:" + radius + "," + me.lat + "," + me.lon;
+  return '[out:json][timeout:30];(node["amenity"="hospital"](' + around + ');way["amenity"="hospital"](' + around + '););out center;';
+}
+
+// รวมผลจาก Overpass เป็นลิสต์โรงพยาบาล (ตัดที่ไม่มีชื่อและชื่อซ้ำ)
+function toHospitalList(data) {
+  const seen = [];
+  const list = [];
+  (data.elements || []).forEach((el) => {
+    const lat = el.lat !== undefined ? el.lat : el.center && el.center.lat;
+    const lon = el.lon !== undefined ? el.lon : el.center && el.center.lon;
+    const tags = el.tags || {};
+    const name = tags["name:th"] || tags.name || tags["name:en"];
+    if (!name || lat === undefined || lon === undefined || seen.includes(name)) return;
+    seen.push(name);
+    list.push({ name: name, lat: lat, lon: lon, tags: tags });
+  });
+  return list;
+}
+
+// ประกอบที่อยู่จากข้อมูลของโรงพยาบาล (บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด)
+function hospAddress(h) {
+  const parts = [];
+  ["addr:housenumber", "addr:street", "addr:subdistrict", "addr:district", "addr:city", "addr:province"].forEach((k) => {
+    const v = h.tags[k];
+    if (v && !parts.includes(v)) parts.push(v);
+  });
+  return parts.join(" ");
+}
+
+// แสดงลิสต์โรงพยาบาล เรียงจากใกล้จุดกึ่งกลางพื้นที่ (หรือตำแหน่งของเรา) ออกไป
+function renderHospitals(list, center, fromMe, fallbackArea) {
+  list.forEach((h) => {
+    h.dist = distKm(center.lat, center.lon, h.lat, h.lon);
+  });
+  list.sort((a, b) => a.dist - b.dist);
+  hospList.innerHTML = "";
+  list.forEach((h) => {
     const li = document.createElement("li");
-    const mapUrl = "https://www.google.com/maps/dir/?api=1&destination=" + h.lat + "," + h.lng;
-    const dist = h.km < 1 ? Math.round(h.km * 1000) + " ม." : h.km.toFixed(1) + " กม.";
-    li.innerHTML =
-      "<strong>" + h.name + "</strong> <span class='chip chip-hosp'>" + h.type + "</span><br>" +
-      "<span>ห่างประมาณ " + dist + "</span><br>" +
-      "<a href='" + mapUrl + "' target='_blank' rel='noopener'>เปิดเส้นทางใน Google Maps</a>";
+    const name = document.createElement("strong");
+    name.textContent = h.name;
+    li.appendChild(name);
+    li.appendChild(document.createElement("br"));
+    const addr = document.createElement("span");
+    addr.textContent = hospAddress(h) || fallbackArea || "ไม่มีข้อมูลที่อยู่";
+    li.appendChild(addr);
+    if (fromMe) {
+      li.appendChild(document.createElement("br"));
+      const dist = document.createElement("span");
+      dist.className = "dist";
+      dist.textContent = "ห่างจากคุณประมาณ " + h.dist.toFixed(1) + " กม.";
+      li.appendChild(dist);
+    }
+    li.appendChild(document.createElement("br"));
+    const link = document.createElement("a");
+    link.href =
+      "https://www.google.com/maps/dir/?api=1&destination=" + h.lat + "," + h.lon +
+      (fromMe ? "&origin=" + center.lat + "," + center.lon : "");
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "เปิดเส้นทางใน Google Maps";
+    li.appendChild(link);
     hospList.appendChild(li);
   });
 }
 
-async function loadHospitals(url, label) {
-  hospNote.textContent = "กำลังค้นหาจากแผนที่ OpenStreetMap อาจใช้เวลาสักครู่...";
-  hospNote.className = "info";
+// ค้นหาจากชื่อจังหวัด/อำเภอที่พิมพ์
+async function searchByArea() {
+  const word = document.getElementById("myAddress").value.trim();
   hospList.innerHTML = "";
+  if (!word) {
+    showHospNote("กรุณาพิมพ์ชื่อจังหวัดหรืออำเภอก่อน เช่น เชียงใหม่, แม่ริม, หาดใหญ่", "warn");
+    return;
+  }
+  setHospLoading(true, "กำลังค้นหาพื้นที่ " + word + " ...");
   try {
-    const res = await fetch(url);
-    const data = await res.json();
-    if (!res.ok) {
-      hospNote.textContent = data.error || "ค้นหาไม่สำเร็จ ลองใหม่อีกครั้ง";
-      hospNote.className = "warn";
-      addHistory("hosp", "หาโรงพยาบาลที่ " + label + " ไม่สำเร็จ");
+    const area = await findArea(word);
+    if (!area) {
+      showHospNote("ไม่พบพื้นที่ชื่อนี้ในประเทศไทย ลองตรวจสอบการสะกด หรือพิมพ์ชื่อเต็ม เช่น กรุงเทพมหานคร", "warn");
       return;
     }
-    renderHospitals(data.items, data.place || "ตำแหน่งของคุณ");
-    addHistory("hosp", "หาโรงพยาบาลที่ " + label + " พบ " + data.items.length + " แห่ง");
-  } catch (err) {
-    hospNote.textContent = "เชื่อมต่อแผนที่ไม่ได้ ลองใหม่อีกครั้ง";
-    hospNote.className = "warn";
+    const placeName = area.display_name.replace(", ประเทศไทย", "");
+    setHospLoading(true, "พบพื้นที่ " + placeName + " กำลังค้นหาโรงพยาบาลในพื้นที่ ...");
+    const data = await overpass(areaQuery(area));
+    const list = toHospitalList(data);
+    if (list.length === 0) {
+      showHospNote("ไม่พบข้อมูลโรงพยาบาลใน" + placeName + " จาก OpenStreetMap", "warn");
+      return;
+    }
+    renderHospitals(list, { lat: Number(area.lat), lon: Number(area.lon) }, false, placeName);
+    showHospNote("พบ " + list.length + " โรงพยาบาลใน" + placeName + " (เรียงจากใกล้จุดกึ่งกลางพื้นที่ออกไป)", "info");
+    addHistory("hosp", "หาโรงพยาบาลที่ " + word + " พบ " + list.length + " แห่ง");
+  } catch (e) {
+    showHospNote("เชื่อมต่อ OpenStreetMap ไม่สำเร็จ ลองกดค้นหาใหม่อีกครั้ง", "warn");
+  } finally {
+    setHospLoading(false);
   }
 }
 
-document.getElementById("findHospBtn").addEventListener("click", () => {
-  const addr = document.getElementById("myAddress").value.trim();
-  if (!addr) {
-    hospNote.textContent = "กรุณากรอกที่อยู่ของคุณก่อน";
-    hospNote.className = "warn";
-    return;
-  }
-  loadHospitals("/api/hospitals/search?q=" + encodeURIComponent(addr), addr);
-});
-
-document.getElementById("gpsHospBtn").addEventListener("click", () => {
+// ค้นหาจากตำแหน่งปัจจุบันของผู้ใช้ (Geolocation)
+function searchNearMe() {
   if (!navigator.geolocation) {
-    hospNote.textContent = "เบราว์เซอร์นี้ใช้ตำแหน่ง GPS ไม่ได้ ลองพิมพ์ที่อยู่แทน";
-    hospNote.className = "warn";
+    showHospNote("เบราว์เซอร์นี้ไม่รองรับการใช้ตำแหน่ง กรุณาพิมพ์ชื่อจังหวัดหรืออำเภอแทน", "warn");
     return;
   }
-  hospNote.textContent = "กำลังหาตำแหน่งของคุณ...";
-  hospNote.className = "info";
+  hospList.innerHTML = "";
+  setHospLoading(true, "กำลังขออนุญาตและระบุตำแหน่งของคุณ ...");
   navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      const lat = pos.coords.latitude;
-      const lng = pos.coords.longitude;
-      loadHospitals("/api/hospitals/near?lat=" + lat + "&lng=" + lng, "ตำแหน่งของฉัน");
+    async (pos) => {
+      const me = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      setHospLoading(true, "ระบุตำแหน่งได้แล้ว กำลังค้นหาโรงพยาบาลในรัศมี 10 กม. ...");
+      try {
+        let radius = 10000;
+        let list = toHospitalList(await overpass(aroundQuery(me, radius)));
+        if (list.length === 0) {
+          setHospLoading(true, "ไม่พบในรัศมี 10 กม. กำลังขยายค้นหาเป็น 30 กม. ...");
+          radius = 30000;
+          list = toHospitalList(await overpass(aroundQuery(me, radius)));
+        }
+        if (list.length === 0) {
+          showHospNote("ไม่พบโรงพยาบาลใกล้ตำแหน่งของคุณ ลองพิมพ์ชื่อจังหวัดหรืออำเภอแทน", "warn");
+          return;
+        }
+        renderHospitals(list, me, true, null);
+        showHospNote("พบ " + list.length + " โรงพยาบาลในรัศมี " + radius / 1000 + " กม. จากตำแหน่งของคุณ (เรียงจากใกล้ไปไกล)", "info");
+        addHistory("hosp", "ใช้ตำแหน่งปัจจุบัน พบ " + list.length + " โรงพยาบาลใกล้คุณ");
+      } catch (e) {
+        showHospNote("เชื่อมต่อ OpenStreetMap ไม่สำเร็จ ลองกดใหม่อีกครั้ง", "warn");
+      } finally {
+        setHospLoading(false);
+      }
     },
-    () => {
-      hospNote.textContent = "ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง ลองพิมพ์ที่อยู่แทน";
-      hospNote.className = "warn";
+    (err) => {
+      setHospLoading(false);
+      showHospNote(
+        err.code === 1
+          ? "ไม่ได้รับอนุญาตให้ใช้ตำแหน่งของคุณ กรุณากดอนุญาตในเบราว์เซอร์ หรือพิมพ์ชื่อจังหวัด/อำเภอแทน"
+          : "หาตำแหน่งของคุณไม่สำเร็จ ลองอีกครั้ง หรือพิมพ์ชื่อจังหวัด/อำเภอแทน",
+        "warn"
+      );
     },
-    { timeout: 10000 }
+    { timeout: 15000 }
   );
+}
+
+findHospBtn.addEventListener("click", searchByArea);
+nearMeBtn.addEventListener("click", searchNearMe);
+document.getElementById("myAddress").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") searchByArea();
 });
 
 // ระบบประวัติการค้นหา (เก็บในหน้าเว็บ หายเมื่อรีเฟรช)
