@@ -3,11 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>การบ้านของฉัน</title>
+  <title>Healthcheck</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>การบ้านของฉัน</h1>
+  <header>
+    <h1 id="healthcheck">Healthcheck</h1>
+    <p>เว็บไซต์ตรวจสุขภาพเบื้องต้น</p>
+  </header>
+
+  <nav>
+    <button class="tab active" data-tab="med">ตรวจสอบยา</button>
+    <button class="tab" data-tab="er">อาการฉุกเฉิน</button>
+    <button class="tab" data-tab="hosp">โรงพยาบาลใกล้ฉัน</button>
+  </nav>
+
+  <main>
+    <section id="med" class="page active">
+      <h2>ตรวจสอบยา</h2>
+      <div class="medModeBtns">
+        <button class="medMode active" id="modePhoto">ค้นจากรูปยา</button>
+        <button class="medMode" id="modeName">ค้นจากชื่อยา</button>
+      </div>
+
+      <div id="medPhotoView" class="medView active">
+        <p>ถ่ายรูปหรือเลือกรูปยา ระบบจะค้นหาให้เองโดยไม่ต้องพิมพ์ชื่อ (วางยาไว้กลางภาพใต้แสงสว่าง)</p>
+        <div class="medBtns">
+          <label>ถ่ายรูปกล้อง<input type="file" id="medCamera" accept="image/*" capture="environment" hidden></label>
+          <label>เลือกรูปจากเครื่อง<input type="file" id="medPhoto" accept="image/*" hidden></label>
+        </div>
+        <img id="medPreview" alt="รูปยา" hidden>
+        <p id="medResult"></p>
+      </div>
+
+      <div id="medNameView" class="medView">
+        <p>พิมพ์ชื่อยาอย่างเดียว เพื่อดูสรรพคุณและวิธีใช้</p>
+        <input type="text" id="medName" placeholder="เช่น พาราเซตามอล หรือ paracetamol">
+        <button id="medSearchBtn">ค้นหา</button>
+        <p id="medNameResult"></p>
+      </div>
+
+      <p class="disclaim">ข้อมูลยาอ้างอิงจากสำนักงานคณะกรรมการอาหารและยา กระทรวงสาธารณะสุข (<a href="https://www.fda.moph.go.th" target="_blank" rel="noopener">www.fda.moph.go.th</a>) เป็นข้อมูลเบื้องต้น โปรดปรึกษาเภสัชกรก่อนใช้ยา</p>
+    </section>
+
+    <section id="er" class="page">
+      <h2>ตรวจสอบอาการขั้นวิกฤต</h2>
+      <p>เลือกอาการที่มีอยู่</p>
+      <div id="symptomList"></div>
+      <button id="checkBtn">ตรวจสอบอาการ</button>
+      <p id="erResult"></p>
+    </section>
+
+    <section id="hosp" class="page">
+      <h2>โรงพยาบาลใกล้ฉัน</h2>
+      <p>กรอกที่อยู่หรือชื่อจังหวัดที่คุณอยู่ ระบบจะหาโรงพยาบาลใกล้คุณ (ครอบคลุมทั่วประเทศ)</p>
+      <input type="text" id="myAddress" placeholder="เช่น เชียงใหม่, ขอนแก่น, หาดใหญ่">
+      <button id="findHospBtn">หาโรงพยาบาลใกล้ฉัน</button>
+      <p id="hospNote"></p>
+      <ul id="hospList"></ul>
+      <p>โทรฉุกเฉินทั่วประเทศ 1669</p>
+    </section>
+  </main>
 
   <script src="script.js"></script>
 </body>
