@@ -234,6 +234,15 @@ main {
   animation: rise 0.35s ease both;
 }
 
+#med.page {
+  width: auto;
+  margin-inline: calc(-1 * clamp(18px, 3.5vw, 44px));
+  padding-inline: clamp(24px, 5vw, 72px);
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 18px 50px rgba(18, 32, 25, 0.14), 0 1px 2px rgba(18, 32, 25, 0.06);
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -521,7 +530,8 @@ button:hover {
 .searchBox {
   display: flex;
   gap: 10px;
-  max-width: 720px;
+  width: 100%;
+  max-width: 920px;
   margin: 0 auto;
 }
 
@@ -531,14 +541,21 @@ button:hover {
   margin: 0;
   padding: 15px 26px;
   background: #fbfdfc;
-  border: 1.5px solid #d7e8de;
+  border: 2px solid var(--green);
   border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(5, 150, 105, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.searchBox input[type="text"]:hover {
+  border-color: var(--green-dark);
 }
 
 .searchBox input[type="text"]:focus {
   outline: none;
-  border-color: var(--green);
-  box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.12);
+  background: #ffffff;
+  border-color: var(--green-dark);
+  box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.22);
 }
 
 .searchBox button {
