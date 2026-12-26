@@ -22,9 +22,9 @@ function setupDatabase() {
           "how TEXT NOT NULL" +
           ")"
       ).run();
-      const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM medicines").first();
-      if (!row || row.n === 0) {
-        for (const m of medicines) {
+      for (const m of medicines) {
+        const exists = await env.DB.prepare("SELECT id FROM medicines WHERE name = ?").bind(m.name).first();
+        if (!exists) {
           await env.DB.prepare(
             "INSERT INTO medicines (name, category, color, use, how) VALUES (?, ?, ?, ?, ?)"
           )

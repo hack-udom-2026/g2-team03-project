@@ -28,6 +28,90 @@ subtabs.forEach((st) => {
 // ระบบตรวจสอบยา (ดึงข้อมูลยาจาก API)
 let medicines = [];
 
+const medColorMap = {
+  ขาว: ["#ffffff", "#cbd5e1"],
+  แดง: ["#ef4444", "#b91c1c"],
+  ฟ้า: ["#38bdf8", "#0284c7"],
+  ดำ: ["#334155", "#0f172a"],
+  ใส: ["#dbeafe", "#93c5fd"],
+  ม่วง: ["#8b5cf6", "#6d28d9"],
+  น้ำตาล: ["#b45309", "#78350f"],
+  ส้ม: ["#fb923c", "#ea580c"],
+  ชมพู: ["#f472b6", "#db2777"],
+  เหลือง: ["#facc15", "#ca8a04"],
+  เขียว: ["#22c55e", "#15803d"],
+};
+
+function medSvg(med) {
+  const colors = medColorMap[med.color] || ["#ffffff", "#cbd5e1"];
+  const fill = colors[0];
+  const stroke = colors[1];
+  const name = med.name;
+  let art = "";
+
+  if (name.includes("พลาสเตอร์")) {
+    art =
+      '<rect x="24" y="46" width="112" height="68" rx="22" fill="#f1d6bd" stroke="#d9b99b" stroke-width="3"/>' +
+      '<rect x="52" y="56" width="56" height="48" rx="12" fill="#ffffff" opacity="0.9" stroke="#e2c7ae" stroke-width="2"/>' +
+      '<circle cx="64" cy="70" r="2.5" fill="#e2c7ae"/><circle cx="80" cy="70" r="2.5" fill="#e2c7ae"/>' +
+      '<circle cx="96" cy="70" r="2.5" fill="#e2c7ae"/><circle cx="64" cy="90" r="2.5" fill="#e2c7ae"/>' +
+      '<circle cx="80" cy="90" r="2.5" fill="#e2c7ae"/><circle cx="96" cy="90" r="2.5" fill="#e2c7ae"/>';
+  } else if (name.includes("ยาดม")) {
+    art =
+      '<rect x="56" y="18" width="48" height="24" rx="8" fill="#94a3b8"/>' +
+      '<rect x="48" y="42" width="64" height="96" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>' +
+      '<rect x="48" y="68" width="64" height="38" fill="' + fill + '" opacity="0.8"/>' +
+      '<rect x="56" y="52" width="20" height="8" rx="4" fill="#e2e8f0"/>';
+  } else if (name.includes("ผง") || name.includes("เกลือแร่")) {
+    art =
+      '<rect x="38" y="30" width="84" height="102" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>' +
+      '<rect x="38" y="30" width="84" height="16" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>' +
+      '<rect x="50" y="62" width="60" height="46" rx="10" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="2"/>' +
+      '<path d="M62 78 h36 M62 90 h24" stroke="' + stroke + '" stroke-width="4" stroke-linecap="round"/>';
+  } else if (/ทา|ขี้ผึ้ง|คาลาไมน์|โพวิโดน|เจนเชี่ยน|หิด|กลาก/.test(name)) {
+    art =
+      '<rect x="62" y="16" width="36" height="22" rx="6" fill="#94a3b8"/>' +
+      '<path d="M58 42 h44 l10 90 q-32 10 -64 0 z" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>' +
+      '<rect x="57" y="58" width="46" height="24" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>' +
+      '<path d="M72 98 h16 M80 90 v16" stroke="' + stroke + '" stroke-width="3" stroke-linecap="round"/>';
+  } else if (/แคปซูล|เหน็บ/.test(name)) {
+    art =
+      '<rect x="28" y="32" width="104" height="96" rx="18" fill="#e8f5ee" stroke="#bfe0cd" stroke-width="3"/>' +
+      '<g transform="rotate(-28 80 80)">' +
+      '<rect x="36" y="59" width="88" height="42" rx="21" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
+      '<path d="M80 59 h23 a21 21 0 0 1 0 42 h-23 z" fill="' + stroke + '" opacity="0.55"/>' +
+      '<rect x="54" y="66" width="26" height="7" rx="3.5" fill="#ffffff" opacity="0.55"/></g>';
+  } else if (name.includes("ยาอม")) {
+    art =
+      '<rect x="28" y="32" width="104" height="96" rx="18" fill="#e8f5ee" stroke="#bfe0cd" stroke-width="3"/>' +
+      '<circle cx="80" cy="80" r="36" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
+      '<circle cx="80" cy="80" r="24" fill="none" stroke="' + stroke + '" stroke-width="2" opacity="0.55"/>' +
+      '<circle cx="68" cy="67" r="6" fill="#ffffff" opacity="0.7"/>';
+  } else if (/ยาเม็ด|ชนิดเม็ด/.test(name)) {
+    art =
+      '<rect x="28" y="32" width="104" height="96" rx="18" fill="#e8f5ee" stroke="#bfe0cd" stroke-width="3"/>' +
+      '<circle cx="80" cy="80" r="35" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
+      '<line x1="80" y1="58" x2="80" y2="102" stroke="' + stroke + '" stroke-width="3" opacity="0.65"/>' +
+      '<circle cx="69" cy="68" r="7" fill="#ffffff" opacity="0.6"/>';
+  } else if (/ยาน้ำ|น้ำยา|น้ำเกลือ|แอลกอฮอล์|น้ำมัน|ทิงเจอร์|น้ำดำ|ธาตุน้ำแดง|ล้างตา|ตา/.test(name)) {
+    art =
+      '<rect x="58" y="18" width="44" height="20" rx="6" fill="#94a3b8"/>' +
+      '<rect x="50" y="38" width="60" height="98" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>' +
+      '<rect x="56" y="62" width="48" height="54" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>' +
+      '<rect x="56" y="62" width="48" height="16" rx="8" fill="#ffffff" opacity="0.85"/>' +
+      '<path d="M64 98 h32" stroke="' + stroke + '" stroke-width="3" stroke-linecap="round" opacity="0.6"/>';
+  } else {
+    art =
+      '<rect x="28" y="32" width="104" height="96" rx="18" fill="#e8f5ee" stroke="#bfe0cd" stroke-width="3"/>' +
+      '<circle cx="80" cy="80" r="35" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
+      '<circle cx="69" cy="68" r="7" fill="#ffffff" opacity="0.6"/>';
+  }
+
+  return (
+    '<svg viewBox="0 0 160 160" role="img" aria-label="ภาพประกอบ' + med.name + '">' + art + "</svg>"
+  );
+}
+
 fetch("/api/medicines")
   .then((res) => res.json())
   .then((data) => (medicines = data));
@@ -48,7 +132,8 @@ document.getElementById("medSearchBtn").addEventListener("click", () => {
     return n.includes(word) || word.includes(n);
   });
   medNameResult.innerHTML = med
-    ? "<strong>" + med.name + "</strong><br>สรรพคุณ: " + med.use + "<br>วิธีใช้: " + med.how
+    ? '<div class="medResult"><div class="medPic">' + medSvg(med) + '</div><div class="medInfo"><strong>' +
+      med.name + "</strong><p>สรรพคุณ: " + med.use + "</p><p>วิธีใช้: " + med.how + "</p></div></div>"
     : "ไม่พบข้อมูลยานี้";
   addHistory("med", med ? "ค้นชื่อยา พบ " + med.name : "ค้นชื่อยา " + word + " ไม่พบข้อมูล");
 });

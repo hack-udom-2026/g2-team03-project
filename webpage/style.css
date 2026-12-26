@@ -342,6 +342,46 @@ input[type="text"]:focus {
   color: var(--green-deep);
 }
 
+.medResult {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.medPic {
+  flex: none;
+  width: 148px;
+  height: 148px;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid var(--green-line);
+  border-radius: 20px;
+}
+
+.medPic svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.medInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.medInfo strong {
+  display: block;
+  font-size: 17px;
+  color: var(--green-deep);
+}
+
+.medInfo p {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #2f4a3f;
+}
+
 #symptomList {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
@@ -999,6 +1039,14 @@ button:disabled {
 }
 
 @media (max-width: 480px) {
+  .medResult {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .medPic {
+    width: 128px;
+    height: 128px;
+  }
   .searchBox {
     flex-direction: column;
   }
