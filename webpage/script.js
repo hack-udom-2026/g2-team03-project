@@ -3,12 +3,25 @@
 // สลับแท็บ
 const tabs = document.querySelectorAll(".tab");
 const pages = document.querySelectorAll(".page");
+
+function openTab(name) {
+  tabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
+  pages.forEach((p) => p.classList.toggle("active", p.id === name));
+}
+
 tabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    tabs.forEach((t) => t.classList.remove("active"));
-    pages.forEach((p) => p.classList.remove("active"));
-    tab.classList.add("active");
-    document.getElementById(tab.dataset.tab).classList.add("active");
+  tab.addEventListener("click", () => openTab(tab.dataset.tab));
+});
+
+// แท็บย่อยในหน้าคำแนะนำใช้ยา
+const subtabs = document.querySelectorAll(".subtab");
+const adviceGroups = document.querySelectorAll(".adviceGroup");
+subtabs.forEach((st) => {
+  st.addEventListener("click", () => {
+    subtabs.forEach((s) => s.classList.remove("active"));
+    adviceGroups.forEach((g) => g.classList.remove("active"));
+    st.classList.add("active");
+    document.getElementById("sub-" + st.dataset.sub).classList.add("active");
   });
 });
 
@@ -40,10 +53,14 @@ document.getElementById("medSearchBtn").addEventListener("click", () => {
   addHistory("med", med ? "ค้นชื่อยา พบ " + med.name : "ค้นชื่อยา " + word + " ไม่พบข้อมูล");
 });
 
+document.getElementById("medName").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") document.getElementById("medSearchBtn").click();
+});
+
 // ระบบตรวจสอบอาการ (แสดงทุกอาการในหน้าเดียว แยกโซนฉุกเฉิน/ทั่วไป)
 const symptomZones = [
   {
-    title: "🚨 อาการฉุกเฉิน (วิกฤต)",
+    title: "อาการวิกฤต",
     critical: true,
     groups: [
       {
@@ -83,7 +100,7 @@ const symptomZones = [
     ],
   },
   {
-    title: "🩺 อาการทั่วไป (ไม่เร่งด่วน)",
+    title: "อาการทั่วไป",
     critical: false,
     groups: [
       {
@@ -136,29 +153,53 @@ symptomZones.forEach((z) => {
   symptomList.appendChild(zone);
 });
 
+const RED_FLAGS = ["เจ็บแน่นหน้าอก", "หายใจลำบาก", "หมดสติ", "แพ้อย่างรุนแรง"];
+
 const erResult = document.getElementById("erResult");
 document.getElementById("checkBtn").addEventListener("click", () => {
   const checked = [...symptomList.querySelectorAll("input:checked")].map((b) => allSymptoms[Number(b.value)]);
   if (checked.length === 0) {
-    erResult.textContent = "กรุณาเลือกอาการก่อน";
-    erResult.className = "";
+    erResult.className = "res-white";
+    erResult.innerHTML =
+      "<strong>ยังไม่พบอาการที่เสี่ยงอันตราย</strong>สังเกตอาการต่อไป ถ้าต้องการประเมิน โปรดติ๊กอาการด้านบนอย่างน้อย 1 ข้อแล้วกดประมวลผล";
     return;
   }
   const critical = checked.filter((s) => s.critical);
-  if (critical.length > 0) {
-    erResult.textContent =
-      "อาการฉุกเฉิน! โทร 1669 หรือรีบไปโรงพยาบาล/ห้องฉุกเฉินทันที (อาการขั้นวิกฤต: " +
-      critical.map((s) => s.name).join(", ") + ")";
-    erResult.className = "danger";
+  const reds = critical.filter((s) => RED_FLAGS.some((f) => s.name.includes(f)));
+  let cls, title, desc, btns;
+  if (reds.length > 0) {
+    cls = "res-red";
+    title = "วิกฤตสูงสุด — อาการอันตรายถึงชีวิต";
+    desc = "โทร 1669 หรือรีบไปห้องฉุกเฉินทันที (อาการ: " + reds.map((s) => s.name).join(", ") + ")";
+    btns =
+      '<a class="resBtn resBtn-call" href="tel:1669">โทร 1669 ทันที</a>' +
+      '<button class="resBtn resBtn-go" data-goto="hosp">หาโรงพยาบาลใกล้ฉัน</button>';
+  } else if (critical.length > 0) {
+    cls = "res-pink";
+    title = "เร่งด่วน — อาการรุนแรง";
+    desc = "ควรรีบไปโรงพยาบาลโดยเร็วที่สุด (อาการ: " + critical.map((s) => s.name).join(", ") + ")";
+    btns =
+      '<button class="resBtn resBtn-go" data-goto="hosp">หาโรงพยาบาลใกล้ฉัน</button>' +
+      '<a class="resBtn resBtn-call" href="tel:1669">โทร 1669</a>';
   } else {
-    erResult.textContent =
-      "ยังไม่ถึงขั้นฉุกเฉิน พักผ่อน ดื่มน้ำ และสังเกตอาการ ถ้าไม่ดีขึ้นใน 2-3 วันหรืออาการรุนแรงขึ้น ให้ไปพบแพทย์ที่คลินิกหรือโรงพยาบาลใกล้บ้าน";
-    erResult.className = "safe";
+    cls = "res-green";
+    title = "ปานกลาง — ยังไม่ถึงขั้นฉุกเฉิน";
+    desc =
+      "พักผ่อน ดื่มน้ำ และสังเกตอาการ ถ้าไม่ดีขึ้นใน 2-3 วันหรืออาการรุนแรงขึ้น ให้ไปพบแพทย์ที่คลินิกหรือโรงพยาบาลใกล้บ้าน (อาการ: " +
+      checked.map((s) => s.name).join(", ") + ")";
+    btns = '<button class="resBtn resBtn-go" data-goto="advice">ดูคำแนะนำใช้ยา</button>';
   }
+  erResult.className = cls;
+  erResult.innerHTML = "<strong>" + title + "</strong>" + desc + "<br>" + btns;
+  erResult.querySelectorAll("[data-goto]").forEach((b) => {
+    b.addEventListener("click", () => {
+      openTab(b.dataset.goto);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
   addHistory(
     "er",
-    "ตรวจอาการ: " + checked.map((s) => s.name).join(", ") + " → " +
-      (critical.length > 0 ? "อาการฉุกเฉิน ต้องโทร 1669" : "ยังไม่ถึงขั้นฉุกเฉิน")
+    "ตรวจอาการ: " + checked.map((s) => s.name).join(", ") + " → " + title
   );
 });
 

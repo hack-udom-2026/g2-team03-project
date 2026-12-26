@@ -3,39 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#059669">
   <title>Healthcheck</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1 id="healthcheck">Healthcheck</h1>
-    <p>เว็บไซต์ตรวจสุขภาพเบื้องต้น</p>
+  <header class="topbar">
+    <div class="topbarInner">
+      <h1 id="healthcheck">Healthcheck</h1>
+      <nav>
+        <button class="tab active" data-tab="med">ค้นหายา</button>
+        <button class="tab" data-tab="er">ฉุกเฉิน</button>
+        <button class="tab" data-tab="hosp">หาโรงพยาบาล</button>
+        <button class="tab" data-tab="advice">คำแนะนำ</button>
+      </nav>
+      <button id="historyBtn" aria-label="เปิดดูประวัติ">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="14" y2="18"></line>
+        </svg>
+      </button>
+    </div>
   </header>
-
-  <nav>
-    <button class="tab active" data-tab="med">ตรวจสอบยา</button>
-    <button class="tab" data-tab="er">อาการฉุกเฉิน</button>
-    <button class="tab" data-tab="hosp">โรงพยาบาลใกล้ฉัน</button>
-    <button class="tab" data-tab="advice">คำแนะนำใช้ยา</button>
-  </nav>
 
   <main>
     <section id="med" class="page active">
-      <h2>ตรวจสอบยา</h2>
-      <p>พิมพ์ชื่อยา เพื่อดูสรรพคุณและวิธีใช้</p>
-      <input type="text" id="medName" placeholder="เช่น พาราเซตามอล หรือ paracetamol">
-      <button id="medSearchBtn">ค้นหา</button>
+      <div class="hero">
+        <h2>ค้นหายา</h2>
+        <p>พิมพ์ชื่อยา เพื่อดูสรรพคุณและวิธีใช้</p>
+      </div>
+      <div class="searchBox">
+        <input type="text" id="medName" placeholder="พิมพ์ชื่อยา เช่น พาราเซตามอล หรือ paracetamol">
+        <button id="medSearchBtn">ค้นหา</button>
+      </div>
       <p id="medNameResult"></p>
 
       <p class="disclaim">ข้อมูลยาอ้างอิงจากสำนักงานคณะกรรมการอาหารและยา กระทรวงสาธารณะสุข (<a href="https://www.fda.moph.go.th" target="_blank" rel="noopener">www.fda.moph.go.th</a>) เป็นข้อมูลเบื้องต้น โปรดปรึกษาเภสัชกรก่อนใช้ยา</p>
     </section>
 
     <section id="er" class="page">
-      <h2>ตรวจสอบอาการขั้นวิกฤต</h2>
-      <p>ติ๊กเลือกอาการที่มีอยู่ในทั้งสองโซนได้พร้อมกัน แล้วกดปุ่มตรวจสอบอาการด้านล่าง ถ้ามีอาการในโซนฉุกเฉินแม้แต่ข้อเดียว ระบบจะแจ้งเตือนให้โทร 1669 ทันที</p>
-      <div id="symptomList"></div>
-      <button id="checkBtn">ตรวจสอบอาการ</button>
-      <p id="erResult"></p>
+      <div class="erLayout">
+        <div class="erMain">
+          <h2>ฉุกเฉิน</h2>
+          <p>ติ๊กอาการที่มีอยู่ในทั้งสองกล่องได้พร้อมกัน แล้วกดประมวลผล ระบบจะประเมินระดับความฉุกเฉินเป็นสีให้ทันที ถ้ามีอาการวิกฤตแม้แต่ข้อเดียว ให้รีบขอความช่วยเหลือทันที</p>
+          <div id="symptomList"></div>
+          <button id="checkBtn">ประมวลผล</button>
+          <p id="erResult"></p>
+        </div>
+        <aside class="colorGuide">
+          <h3>คำแนะนำตามลำดับสี</h3>
+          <div class="cgItem">
+            <span class="cgDot d-red"></span>
+            <p><strong>สีแดง — วิกฤตสูงสุด</strong><br>อาการเป็นอันตรายถึงชีวิต ต้องรีบพบแพทย์ทันทีหรือโทร 1669</p>
+          </div>
+          <div class="cgItem">
+            <span class="cgDot d-pink"></span>
+            <p><strong>สีชมพู — วิกฤตปานกลาง/เร่งด่วน</strong><br>อาการรุนแรง ควรรีบไปโรงพยาบาลโดยเร็วที่สุด</p>
+          </div>
+          <div class="cgItem">
+            <span class="cgDot d-green"></span>
+            <p><strong>สีเขียว — ปานกลาง/ไม่เร่งด่วน</strong><br>อาการทั่วไป ดูแลตัวเองเบื้องต้นหรือไปคลินิก/พบแพทย์ตามนัด</p>
+          </div>
+          <div class="cgItem">
+            <span class="cgDot d-white"></span>
+            <p><strong>สีขาว — ปกติ/ไม่เป็นอันตราย</strong><br>ยังไม่พบอาการที่เสี่ยงอันตราย สังเกตอาการต่อไป</p>
+          </div>
+        </aside>
+      </div>
     </section>
 
     <section id="hosp" class="page">
@@ -47,43 +82,139 @@
       <p id="hospNote"></p>
       <ul id="hospList"></ul>
       <p class="osmCredit">ข้อมูลโรงพยาบาลจาก OpenStreetMap ผ่าน Nominatim และ Overpass API (<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org</a>)</p>
-      <p>โทรฉุกเฉินทั่วประเทศ 1669</p>
+      <p class="hotline">โทรฉุกเฉินทั่วประเทศ<span>1669</span></p>
     </section>
 
     <section id="advice" class="page">
       <h2>คำแนะนำการใช้ยา</h2>
       <p>คำแนะนำการใช้ยาอย่างปลอดภัยตามกระทรวงสาธารณะสุข</p>
 
-      <h3 class="adviceH warn">สิ่งที่ห้ามกินร่วมกับยา</h3>
-      <ul class="adviceList">
-        <li><strong>พาราเซตามอล + เครื่องดื่มแอลกอฮอล์</strong><br><span>เสี่ยงตับอักเสบและตับพิการ โดยเฉพาะคนที่ดื่มสุราเป็นประจำ</span></li>
-        <li><strong>ยาแก้แพ้ ยาแก้หวัด ยานอนหลับ + เครื่องดื่มแอลกอฮอล์</strong><br><span>ง่วงซึมหนักขึ้น ความดันต่ำ เสี่ยงอุบัติเหตุ ห้ามดื่มพร้อมกันเด็ดขาด</span></li>
-        <li><strong>ยาปฏิชีวนะกลุ่มเตตราซัยคลิน ซิโพรฟลอกซาซิน + นม นมบำรุง ยาแคลเซียม ยาเหล็ก</strong><br><span>แคลเซียมและเหล็กจับตัวกับยา ทำให้ร่างกายดูดซึมยาได้น้อยลง ควรเว้นห่างกันอย่างน้อย 2 ชั่วโมง</span></li>
-        <li><strong>ยาละลายลิ่มเลือด (วาร์ฟาริน) + ผักใบเขียวเข้ม สมุนไพร ไม้กายใบ โสม</strong><br><span>ฤทธิ์ยาเปลี่ยนไป เสี่ยงเลือดออกผิดปกติหรือลิ่มเลือดอุดตัน</span></li>
-        <li><strong>ยาลดความดันบางชนิด + น้ำส้มโอ (เกรปฟรุต)</strong><br><span>ระดับยาในเลือดสูงขึ้นผิดปกติ ความดันต่ำเกินไป เวียนหัวเป็นลมได้</span></li>
-        <li><strong>ยาแก้ปวดกลุ่มแอสไพริน ไอบูโพรเฟน</strong><br><span>ต้องกินหลังอาหารทันที และไม่ควรกินคู่กันเอง เพราะเสี่ยงเลือดออกในกระเพาะอาหาร</span></li>
-      </ul>
+      <div class="subtabs">
+        <button class="subtab active" data-sub="warn">สิ่งที่ห้ามกินร่วมกับยา</button>
+        <button class="subtab" data-sub="store">การเก็บรักษายา</button>
+        <button class="subtab" data-sub="spoil">วิธีสังเกตยาเสื่อมสภาพ</button>
+        <button class="subtab" data-sub="timing">ข้อควรจำเวลากินยา</button>
+      </div>
 
-      <h3 class="adviceH store">การเก็บรักษายาที่ถูกวิธี</h3>
-      <ul class="adviceList">
-        <li><strong>เก็บในที่แห้ง เย็น พ้นแสงแดดและความร้อน</strong><br><span>อย่าเก็บยาไว้ในรถยนต์ ความร้อนทำให้ยาเสียคุณภาพ</span></li>
-        <li><strong>ห้ามเก็บยาในห้องน้ำ</strong><br><span>ความชื้นสูงทำให้ยาเสื่อมคุณภาพเร็วขึ้น</span></li>
-        <li><strong>ห้ามแช่ยาในตู้เย็น เว้นแต่ฉลากระบุ</strong><br><span>เช่น อินซูลิน หรือยาหยอดตาบางชนิดที่เปิดใช้แล้ว</span></li>
-        <li><strong>เก็บในกล่องเดิมพร้อมฉลาก</strong><br><span>ห้ามเปลี่ยนยาไปใส่ขวดอื่น เพราะอาจจำผิดและกินผิด</span></li>
-        <li><strong>เก็บให้พ้นมือเด็ก และปิดฝาให้แน่นทุกครั้ง</strong><br><span>เด็กอาจหยิบยาไปกินเล่นเพราะคิดว่าเป็นลูกอม</span></li>
-        <li><strong>ตรวจวันหมดอายุก่อนกินทุกครั้ง</strong><br><span>ยาที่เปลี่ยนสี มีกลิ่นแปลก หรือเม็ดแตกบุบ ให้หยุดใช้</span></li>
-        <li><strong>ยาหมดอายุ ห้ามทิ้งลงถังขยะหรือเทลงท่อน้ำ</strong><br><span>นำไปทิ้งที่ร้านขายยาหรือโรงพยาบาลที่มีจุดรับคืนยา</span></li>
-      </ul>
+      <div id="sub-warn" class="adviceGroup active">
+        <div class="adviceGrid">
+          <div class="card">
+            <span class="badge b-ban">ห้ามเด็ดขาด</span>
+            <strong>พาราเซตามอล + เครื่องดื่มแอลกอฮอล์</strong>
+            <p>เสี่ยงตับอักเสบและตับพิการ โดยเฉพาะคนที่ดื่มสุราเป็นประจำ</p>
+          </div>
+          <div class="card">
+            <span class="badge b-ban">ห้ามเด็ดขาด</span>
+            <strong>ยาแก้แพ้ ยาแก้หวัด ยานอนหลับ + เครื่องดื่มแอลกอฮอล์</strong>
+            <p>ง่วงซึมหนักขึ้น ความดันต่ำ เสี่ยงอุบัติเหตุ ห้ามดื่มพร้อมกันเด็ดขาด</p>
+          </div>
+          <div class="card">
+            <span class="badge b-gap">ควรเว้นระยะห่าง</span>
+            <strong>ยาปฏิชีวนะกลุ่มเตตราซัยคลิน ซิโพรฟลอกซาซิน + นม นมบำรุง ยาแคลเซียม ยาเหล็ก</strong>
+            <p>แคลเซียมและเหล็กจับตัวกับยา ทำให้ร่างกายดูดซึมยาได้น้อยลง ควรเว้นห่างกันอย่างน้อย 2 ชั่วโมง</p>
+          </div>
+          <div class="card">
+            <span class="badge b-care">ควรระวัง</span>
+            <strong>ยาละลายลิ่มเลือด (วาร์ฟาริน) + ผักใบเขียวเข้ม สมุนไพร ไม้กายใบ โสม</strong>
+            <p>ฤทธิ์ยาเปลี่ยนไป เสี่ยงเลือดออกผิดปกติหรือลิ่มเลือดอุดตัน</p>
+          </div>
+          <div class="card">
+            <span class="badge b-ban">ห้ามเด็ดขาด</span>
+            <strong>ยาลดความดันบางชนิด + น้ำส้มโอ (เกรปฟรุต)</strong>
+            <p>ระดับยาในเลือดสูงขึ้นผิดปกติ ความดันต่ำเกินไป เวียนหัวเป็นลมได้</p>
+          </div>
+          <div class="card">
+            <span class="badge b-care">ควรระวัง</span>
+            <strong>ยาแก้ปวดกลุ่มแอสไพริน ไอบูโพรเฟน</strong>
+            <p>ต้องกินหลังอาหารทันที และไม่ควรกินคู่กันเอง เพราะเสี่ยงเลือดออกในกระเพาะอาหาร</p>
+          </div>
+        </div>
+      </div>
 
-      <h3 class="adviceH tip">ข้อควรจำเวลากินยา</h3>
-      <ul class="adviceList">
-        <li><strong>กินยาตรงเวลา</strong><br><span>"ก่อนอาหาร" คือ 15-30 นาทีก่อนมื้ออาหาร, "หลังอาหาร" คือ ทันทีถึง 15 นาทีหลังมื้อ, "พร้อมอาหาร" คือ ระหว่างมื้ออาหาร</span></li>
-        <li><strong>กินยาด้วยน้ำเปล่า 1 แก้ว</strong><br><span>ห้ามใช้นม ชา กาแฟ หรือน้ำอัดลม เพราะอาจเปลี่ยนฤทธิ์ยา</span></li>
-        <li><strong>กินยาให้ครบตามแพทย์สั่ง</strong><br><span>โดยเฉพาะยาปฏิชีวนะ แม้อาการดีขึ้นก็ห้ามหยุดเอง เพราะเชื้ออาจดื้อยา</span></li>
-        <li><strong>ถ้าลืมกินยา</strong><br><span>กินทันทีที่นึกได้ แต่ถ้าใกล้มื้อถัดไปแล้วให้ข้ามมื้อที่ลืม ห้ามกินเพิ่มเป็น 2 เท่า</span></li>
-        <li><strong>ห้ามใช้ยาของคนอื่น หรือแบ่งยาให้กัน</strong><br><span>แม้อาการจะคล้ายกัน แต่โรคอาจไม่เหมือนกัน</span></li>
-        <li><strong>ซื้อยากินเองได้ไม่เกิน 5-7 วัน</strong><br><span>ถ้าอาการไม่ดีขึ้น ให้หยุดและไปพบแพทย์</span></li>
-      </ul>
+      <div id="sub-store" class="adviceGroup">
+        <div class="adviceGrid">
+          <div class="card">
+            <span class="badge b-do">ควรปฏิบัติ</span>
+            <strong>เก็บในที่แห้ง เย็น พ้นแสงแดดและความร้อน</strong>
+            <p>อย่าเก็บยาไว้ในรถยนต์ ความร้อนทำให้ยาเสียคุณภาพ</p>
+          </div>
+          <div class="card">
+            <span class="badge b-ban">ห้ามเด็ดขาด</span>
+            <strong>ห้ามเก็บยาในห้องน้ำ</strong>
+            <p>ความชื้นสูงทำให้ยาเสื่อมคุณภาพเร็วขึ้น</p>
+          </div>
+          <div class="card">
+            <span class="badge b-ban">ห้ามเด็ดขาด</span>
+            <strong>ห้ามแช่ยาในตู้เย็น เว้นแต่ฉลากระบุ</strong>
+            <p>เช่น อินซูลิน หรือยาหยอดตาบางชนิดที่เปิดใช้แล้ว</p>
+          </div>
+          <div class="card">
+            <span class="badge b-ban">ห้ามเด็ดขาด</span>
+            <strong>เก็บในกล่องเดิมพร้อมฉลาก</strong>
+            <p>ห้ามเปลี่ยนยาไปใส่ขวดอื่น เพราะอาจจำผิดและกินผิด</p>
+          </div>
+          <div class="card">
+            <span class="badge b-do">ควรปฏิบัติ</span>
+            <strong>เก็บให้พ้นมือเด็ก และปิดฝาให้แน่นทุกครั้ง</strong>
+            <p>เด็กอาจหยิบยาไปกินเล่นเพราะคิดว่าเป็นลูกอม</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="sub-spoil" class="adviceGroup">
+        <div class="adviceGrid">
+          <div class="card">
+            <span class="badge b-ban">ห้ามเด็ดขาด</span>
+            <strong>ยาที่เปลี่ยนสี มีกลิ่นแปลก หรือเม็ดแตกบุบ</strong>
+            <p>ให้หยุดใช้ทันที ไม่ควรกินยาที่สภาพเปลี่ยนไปจากเดิม</p>
+          </div>
+          <div class="card">
+            <span class="badge b-do">ควรปฏิบัติ</span>
+            <strong>ตรวจวันหมดอายุก่อนกินทุกครั้ง</strong>
+            <p>ดูวันหมดอายุบนฉลากก่อนกินทุกครั้ง ยาหมดอายุแล้วต้องหยุดใช้</p>
+          </div>
+          <div class="card">
+            <span class="badge b-do">ควรปฏิบัติ</span>
+            <strong>ยาหมดอายุ ห้ามทิ้งลงถังขยะหรือเทลงท่อน้ำ</strong>
+            <p>นำไปทิ้งที่ร้านขายยาหรือโรงพยาบาลที่มีจุดรับคืนยา</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="sub-timing" class="adviceGroup">
+        <div class="adviceGrid">
+          <div class="card">
+            <span class="badge b-do">ควรปฏิบัติ</span>
+            <strong>กินยาตรงเวลา</strong>
+            <p>"ก่อนอาหาร" คือ 15-30 นาทีก่อนมื้ออาหาร, "หลังอาหาร" คือ ทันทีถึง 15 นาทีหลังมื้อ, "พร้อมอาหาร" คือ ระหว่างมื้ออาหาร</p>
+          </div>
+          <div class="card">
+            <span class="badge b-do">ควรปฏิบัติ</span>
+            <strong>กินยาด้วยน้ำเปล่า 1 แก้ว</strong>
+            <p>ห้ามใช้นม ชา กาแฟ หรือน้ำอัดลม เพราะอาจเปลี่ยนฤทธิ์ยา</p>
+          </div>
+          <div class="card">
+            <span class="badge b-do">ควรปฏิบัติ</span>
+            <strong>กินยาให้ครบตามแพทย์สั่ง</strong>
+            <p>โดยเฉพาะยาปฏิชีวนะ แม้อาการดีขึ้นก็ห้ามหยุดเอง เพราะเชื้ออาจดื้อยา</p>
+          </div>
+          <div class="card">
+            <span class="badge b-care">ควรระวัง</span>
+            <strong>ถ้าลืมกินยา</strong>
+            <p>กินทันทีที่นึกได้ แต่ถ้าใกล้มื้อถัดไปแล้วให้ข้ามมื้อที่ลืม ห้ามกินเพิ่มเป็น 2 เท่า</p>
+          </div>
+          <div class="card">
+            <span class="badge b-ban">ห้ามเด็ดขาด</span>
+            <strong>ห้ามใช้ยาของคนอื่น หรือแบ่งยาให้กัน</strong>
+            <p>แม้อาการจะคล้ายกัน แต่โรคอาจไม่เหมือนกัน</p>
+          </div>
+          <div class="card">
+            <span class="badge b-care">ควรระวัง</span>
+            <strong>ซื้อยากินเองได้ไม่เกิน 5-7 วัน</strong>
+            <p>ถ้าอาการไม่ดีขึ้น ให้หยุดและไปพบแพทย์</p>
+          </div>
+        </div>
+      </div>
 
       <p class="adviceAlert">ถ้ากินยาแล้วมีผื่นขึ้นชุดใหญ่ หน้าบวม หอบ หายใจลำบาก ให้หยุดยาและไปโรงพยาบาลทันที หรือโทร 1669</p>
 
@@ -92,13 +223,6 @@
 
   </main>
 
-  <button id="historyBtn" aria-label="เปิดดูประวัติ">
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-      <line x1="4" y1="6" x2="20" y2="6"></line>
-      <line x1="4" y1="12" x2="20" y2="12"></line>
-      <line x1="4" y1="18" x2="14" y2="18"></line>
-    </svg>
-  </button>
   <div id="historyOverlay"></div>
   <aside id="historyPanel">
     <div class="historyTop">
