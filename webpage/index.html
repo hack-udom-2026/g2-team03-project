@@ -8,6 +8,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="sceneBg" aria-hidden="true">
+    <div class="scenePhoto"></div>
+    <div class="sceneFade"></div>
+  </div>
+
   <div class="floatIcons" aria-hidden="true">
     <span class="fi fi1">💊</span>
     <span class="fi fi2">🩺</span>
@@ -20,16 +25,6 @@
   </div>
 
   <div id="welcome">
-    <div class="floatIcons" aria-hidden="true">
-      <span class="fi fi1">💊</span>
-      <span class="fi fi2">🩺</span>
-      <span class="fi fi3">🧑‍⚕️</span>
-      <span class="fi fi4">💉</span>
-      <span class="fi fi5">👩‍⚕️</span>
-      <span class="fi fi6">🩹</span>
-      <span class="fi fi7">👨‍⚕️</span>
-      <span class="fi fi8">💊</span>
-    </div>
     <div class="welcomeBox">
       <p class="welcomeLabel">Welcome to</p>
       <h2>Healthcheck</h2>
@@ -54,7 +49,12 @@
         <button class="tab" data-tab="hosp">🏥 หาโรงพยาบาล</button>
         <button class="tab" data-tab="advice">💡 คำแนะนำ</button>
       </nav>
-      <button id="settingsBtn" aria-label="ตั้งค่า">⚙️</button>
+      <button id="settingsBtn" aria-label="ตั้งค่า">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.36a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.54 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.54a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.46 9c.04.6.55 1.03 1.15 1.03H21a2 2 0 1 1 0 4h-.09c-.6 0-1.11.43-1.15 1.03z"></path>
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -269,8 +269,15 @@
   <div id="settingsModal" role="dialog" aria-modal="true" aria-label="ตั้งค่า">
     <div class="settingsTop">
       <h2>ตั้งค่า</h2>
-      <button id="settingsCloseBtn" aria-label="ปิด">✕</button>
+      <button id="settingsCloseBtn" aria-label="ปิด">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
     </div>
+
+    <h3 class="settingsSection">การแสดงผลและภาษา</h3>
     <div class="settingsRow">
       <label for="langSelect">ภาษา</label>
       <select id="langSelect" class="notranslate" aria-label="เลือกภาษา">
@@ -283,9 +290,49 @@
         <option value="my">🇲🇲 မြန်မာ</option>
       </select>
     </div>
+    <div class="settingsRow settingsRowSwitch">
+      <label for="animToggle">อนิเมชั่นพื้นหลังและเอฟเฟกต์</label>
+      <label class="switch">
+        <input type="checkbox" id="animToggle" checked aria-label="เปิดหรือปิดอนิเมชั่น">
+        <span class="slider"></span>
+      </label>
+    </div>
     <div class="settingsRow">
-      <span>อนิเมชั่น</span>
-      <button id="animBtn" aria-label="เปิดหรือปิดอนิเมชั่น">⏸ ปิดอนิเมชั่น</button>
+      <label for="fontSizeRange">ขนาดตัวอักษร</label>
+      <div class="fontSlider">
+        <div class="fontSliderLabels">
+          <span data-size="small">เล็ก</span>
+          <span data-size="normal" class="active">ปกติ</span>
+          <span data-size="large">ใหญ่</span>
+        </div>
+        <input type="range" id="fontSizeRange" class="notranslate" min="0" max="2" step="1" value="1" aria-label="ขนาดตัวอักษร">
+        <div class="fontSliderPercents">
+          <span data-size="small">75%</span>
+          <span data-size="normal" class="active">100%</span>
+          <span data-size="large">125%</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="settingsSection">ข้อมูลและประวัติ</h3>
+    <div class="settingsRow">
+      <label for="healthNote">โน้ตสุขภาพเบื้องต้น</label>
+      <textarea id="healthNote" rows="3" placeholder="เช่น โรคประจำตัว แพ้ยา หรือข้อควรระวัง"></textarea>
+      <p class="settingsHint">โน้ตนี้บันทึกไว้ในเบราว์เซอร์ของคุณเท่านั้น</p>
+    </div>
+    <div class="settingsRow">
+      <button id="clearHistorySettingsBtn">ล้างประวัติการใช้งาน</button>
+      <div id="clearConfirm" class="confirmBox">
+        <p>ยืนยันการล้างประวัติทั้งหมด?</p>
+        <p class="confirmHint">ประวัติการค้นหาและประเมินอาการจะถูกลบออกจากเมนูประวัติ</p>
+        <div class="confirmButtons">
+          <button id="confirmClearBtn">ยืนยัน</button>
+          <button id="cancelClearBtn">ยกเลิก</button>
+        </div>
+      </div>
+    </div>
+    <div class="settingsRow">
+      <button id="resetSettingsBtn">คืนค่าเริ่มต้น</button>
     </div>
   </div>
 

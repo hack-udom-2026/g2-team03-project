@@ -14,6 +14,25 @@ const enDict = {
   "ตั้งค่า": "Settings",
   "ภาษา": "Language",
   "อนิเมชั่น": "Animation",
+  "การแสดงผลและภาษา": "Display and Language",
+  "อนิเมชั่นพื้นหลังและเอฟเฟกต์": "Background Animation and Effects",
+  "ขนาดตัวอักษร": "Text Size",
+  "เล็ก": "Small",
+  "ปกติ": "Normal",
+  "ใหญ่": "Large",
+  "ข้อมูลและประวัติ": "Data and History",
+  "โน้ตสุขภาพเบื้องต้น": "Basic Health Notes",
+  "เช่น โรคประจำตัว แพ้ยา หรือข้อควรระวัง":
+    "e.g. chronic conditions, drug allergies, or precautions",
+  "โน้ตนี้บันทึกไว้ในเบราว์เซอร์ของคุณเท่านั้น":
+    "This note is saved only in your browser.",
+  "ล้างประวัติการใช้งาน": "Clear Usage History",
+  "ยืนยันการล้างประวัติทั้งหมด?": "Clear all history?",
+  "ประวัติการค้นหาและประเมินอาการจะถูกลบออกจากเมนูประวัติ":
+    "Medicine searches and symptom checks will be removed from History.",
+  "ยืนยัน": "Confirm",
+  "ยกเลิก": "Cancel",
+  "คืนค่าเริ่มต้น": "Reset to Defaults",
 
   // เมนูหลัก
   "💊 ค้นหายา": "💊 Search Medicine",
@@ -289,7 +308,7 @@ function initStaticI18n() {
     originalTexts.set(node, node.nodeValue);
     textNodes.push(node);
   }
-  document.querySelectorAll("input[placeholder]").forEach((el) => {
+  document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
     originalPlaceholders.set(el, el.getAttribute("placeholder"));
     placeholderEls.push(el);
   });
@@ -386,26 +405,98 @@ document.getElementById("enterBtn").addEventListener("click", () => {
   setTimeout(() => welcome.classList.add("hidden"), 500);
 });
 
-// ปุ่มเปิด/ปิดอนิเมชั่น
-const animBtn = document.getElementById("animBtn");
-animBtn.addEventListener("click", () => {
-  const off = document.body.classList.toggle("no-anim");
-  animBtn.textContent = off ? t("▶ เปิดอนิเมชั่น") : t("⏸ ปิดอนิเมชั่น");
+// ตั้งค่า: อนิเมชั่น ขนาดตัวอักษร โน้ตสุขภาพ ประวัติ
+const ANIM_STORAGE_KEY = "healthcheck-anim";
+const FONT_STORAGE_KEY = "healthcheck-font";
+const NOTE_STORAGE_KEY = "healthcheck-note";
+
+const animToggle = document.getElementById("animToggle");
+const fontSizeRange = document.getElementById("fontSizeRange");
+const healthNote = document.getElementById("healthNote");
+const FONT_ORDER = ["small", "normal", "large"];
+
+function applyAnimPref(on) {
+  document.body.classList.toggle("no-anim", !on);
+  animToggle.checked = on;
+}
+
+function applyFontPref(size) {
+  const key = FONT_ORDER.includes(size) ? size : "normal";
+  document.body.dataset.fontSize = key;
+  const idx = FONT_ORDER.indexOf(key);
+  fontSizeRange.value = String(idx);
+  fontSizeRange.style.setProperty("--fill", idx * 50 + "%");
+  document.querySelectorAll(".fontSliderLabels span, .fontSliderPercents span").forEach((el) => {
+    el.classList.toggle("active", el.dataset.size === key);
+  });
+}
+
+animToggle.addEventListener("change", () => {
+  applyAnimPref(animToggle.checked);
+  localStorage.setItem(ANIM_STORAGE_KEY, animToggle.checked ? "on" : "off");
 });
+
+fontSizeRange.addEventListener("input", () => {
+  const size = FONT_ORDER[Number(fontSizeRange.value)];
+  applyFontPref(size);
+  localStorage.setItem(FONT_STORAGE_KEY, size);
+});
+
+healthNote.addEventListener("input", () => {
+  localStorage.setItem(NOTE_STORAGE_KEY, healthNote.value);
+});
+
+function initSettings() {
+  applyAnimPref(localStorage.getItem(ANIM_STORAGE_KEY) !== "off");
+  applyFontPref(localStorage.getItem(FONT_STORAGE_KEY) || "normal");
+  healthNote.value = localStorage.getItem(NOTE_STORAGE_KEY) || "";
+}
 
 // หน้าตั้งค่า
 const settingsBtn = document.getElementById("settingsBtn");
 const settingsModal = document.getElementById("settingsModal");
 const settingsOverlay = document.getElementById("settingsOverlay");
+const clearConfirm = document.getElementById("clearConfirm");
 
 function setSettingsOpen(open) {
   settingsModal.classList.toggle("open", open);
   settingsOverlay.classList.toggle("open", open);
+  if (!open) clearConfirm.classList.remove("open");
 }
 
 settingsBtn.addEventListener("click", () => setSettingsOpen(true));
 document.getElementById("settingsCloseBtn").addEventListener("click", () => setSettingsOpen(false));
 settingsOverlay.addEventListener("click", () => setSettingsOpen(false));
+
+document.getElementById("clearHistorySettingsBtn").addEventListener("click", () => {
+  clearConfirm.classList.toggle("open");
+});
+document.getElementById("cancelClearBtn").addEventListener("click", () => {
+  clearConfirm.classList.remove("open");
+});
+document.getElementById("confirmClearBtn").addEventListener("click", () => {
+  historyData.length = 0;
+  renderHistory();
+  clearConfirm.classList.remove("open");
+});
+
+document.getElementById("resetSettingsBtn").addEventListener("click", () => {
+  localStorage.removeItem(ANIM_STORAGE_KEY);
+  localStorage.removeItem(FONT_STORAGE_KEY);
+  localStorage.removeItem(NOTE_STORAGE_KEY);
+  applyAnimPref(true);
+  applyFontPref("normal");
+  healthNote.value = "";
+  clearGoogleLang();
+  const langSelect = document.getElementById("langSelect");
+  if (uiLang !== "th") {
+    localStorage.setItem(LANG_STORAGE_KEY, "th");
+    location.reload();
+    return;
+  }
+  langSelect.value = "th";
+  applyStaticLanguage("th");
+});
 
 // สลับแท็บ
 const tabs = document.querySelectorAll(".tab");
@@ -1063,4 +1154,14 @@ historyBtn.addEventListener("click", () => setHistoryOpen(true));
 document.getElementById("historyCloseBtn").addEventListener("click", () => setHistoryOpen(false));
 historyOverlay.addEventListener("click", () => setHistoryOpen(false));
 
+document.querySelectorAll(".adviceGrid .card").forEach((card) => {
+  const badge = card.querySelector(".badge");
+  if (!badge) return;
+  if (badge.classList.contains("b-ban")) card.classList.add("card-ban");
+  else if (badge.classList.contains("b-gap")) card.classList.add("card-gap");
+  else if (badge.classList.contains("b-care")) card.classList.add("card-care");
+  else if (badge.classList.contains("b-do")) card.classList.add("card-do");
+});
+
 initLanguage();
+initSettings();
