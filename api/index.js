@@ -27,19 +27,28 @@ function setupDatabase() {
       if (!columns.results.some((c) => c.name === "name_en")) {
         await env.DB.prepare("ALTER TABLE medicines ADD COLUMN name_en TEXT NOT NULL DEFAULT ''").run();
       }
-      for (const m of medicines) {
-        const exists = await env.DB.prepare("SELECT id, name_en FROM medicines WHERE name = ?").bind(m.name).first();
-        if (!exists) {
-          await env.DB.prepare(
-            "INSERT INTO medicines (name, name_en, category, color, use, how) VALUES (?, ?, ?, ?, ?, ?)"
-          )
-            .bind(m.name, m.name_en, m.category, m.color, m.use, m.how)
-            .run();
-        } else if (!exists.name_en) {
-          await env.DB.prepare("UPDATE medicines SET name_en = ? WHERE id = ?").bind(m.name_en, exists.id).run();
-        }
+      const { results } = await env.DB.prepare("SELECT id, name, name_en FROM medicines").all();
+      const byName = new Map(results.map((r) => [r.name, r]));
+      const toInsert = medicines.filter((m) => !byName.has(m.name));
+      const toUpdate = medicines.filter((m) => byName.has(m.name) && !byName.get(m.name).name_en);
+      const chunkSize = 15;
+      for (let i = 0; i < toInsert.length; i += chunkSize) {
+        const chunk = toInsert.slice(i, i + chunkSize);
+        const placeholders = chunk.map(() => "(?, ?, ?, ?, ?, ?)").join(", ");
+        const values = chunk.flatMap((m) => [m.name, m.name_en, m.category, m.color, m.use, m.how]);
+        await env.DB.prepare(
+          "INSERT INTO medicines (name, name_en, category, color, use, how) VALUES " + placeholders
+        )
+          .bind(...values)
+          .run();
       }
-    })();
+      for (const m of toUpdate) {
+        await env.DB.prepare("UPDATE medicines SET name_en = ? WHERE name = ?").bind(m.name_en, m.name).run();
+      }
+    })().catch((err) => {
+      ready = null;
+      throw err;
+    });
   }
   return ready;
 }

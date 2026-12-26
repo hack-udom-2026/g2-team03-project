@@ -40,13 +40,6 @@
 
   <header class="topbar">
     <div class="topbarInner">
-      <h1 id="healthcheck">Healthcheck</h1>
-      <nav>
-        <button class="tab active" data-tab="med">ค้นหายา</button>
-        <button class="tab" data-tab="er">ฉุกเฉิน</button>
-        <button class="tab" data-tab="hosp">หาโรงพยาบาล</button>
-        <button class="tab" data-tab="advice">คำแนะนำ</button>
-      </nav>
       <button id="historyBtn" aria-label="เปิดดูประวัติ">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
           <line x1="4" y1="6" x2="20" y2="6"></line>
@@ -54,13 +47,21 @@
           <line x1="4" y1="18" x2="14" y2="18"></line>
         </svg>
       </button>
+      <h1 id="healthcheck" class="notranslate">Healthcheck</h1>
+      <nav>
+        <button class="tab active" data-tab="med">💊 ค้นหายา</button>
+        <button class="tab" data-tab="er">🚨 ฉุกเฉิน</button>
+        <button class="tab" data-tab="hosp">🏥 หาโรงพยาบาล</button>
+        <button class="tab" data-tab="advice">💡 คำแนะนำ</button>
+      </nav>
+      <button id="settingsBtn" aria-label="ตั้งค่า">⚙️</button>
     </div>
   </header>
 
   <main>
     <section id="med" class="page active">
       <div class="hero">
-        <h2>ค้นหายา</h2>
+        <h2>💊 ค้นหายา</h2>
         <p>พิมพ์ชื่อยา เพื่อดูสรรพคุณและวิธีใช้</p>
       </div>
       <div class="searchBox">
@@ -75,7 +76,7 @@
     <section id="er" class="page">
       <div class="erLayout">
         <div class="erMain">
-          <h2>ฉุกเฉิน</h2>
+          <h2>🚨 ฉุกเฉิน</h2>
           <p>ติ๊กอาการที่มีอยู่ในทั้งสองกล่องได้พร้อมกัน แล้วกดประมวลผล ระบบจะประเมินระดับความฉุกเฉินเป็นสีให้ทันที ถ้ามีอาการวิกฤตแม้แต่ข้อเดียว ให้รีบขอความช่วยเหลือทันที</p>
           <div id="symptomList"></div>
           <button id="checkBtn">ประมวลผล</button>
@@ -104,9 +105,9 @@
     </section>
 
     <section id="hosp" class="page">
-      <h2>โรงพยาบาลใกล้ฉัน</h2>
-      <p>พิมพ์ชื่อจังหวัดหรืออำเภอ ระบบจะค้นหาโรงพยาบาลทั้งหมดในพื้นที่จาก OpenStreetMap หรือกดใช้ตำแหน่งปัจจุบันเพื่อหาโรงพยาบาลที่ใกล้คุณที่สุด</p>
-      <input type="text" id="myAddress" placeholder="เช่น เชียงใหม่, แม่ริม, หาดใหญ่">
+      <h2>🏥 โรงพยาบาลใกล้ฉัน</h2>
+      <p>พิมพ์ชื่อจังหวัดหรืออำเภอ (รองรับทั้งภาษาไทยและอังกฤษ เช่น ยะลา, เบตง, Yala) ระบบจะค้นหาโรงพยาบาลทั้งหมดในพื้นที่จาก OpenStreetMap หรือกดใช้ตำแหน่งปัจจุบันเพื่อหาโรงพยาบาลที่ใกล้คุณที่สุด</p>
+      <input type="text" id="myAddress" placeholder="เช่น ยะลา, เบตง, Yala, Betong">
       <button id="findHospBtn">ค้นหาโรงพยาบาลในพื้นที่</button>
       <button id="nearMeBtn">ใช้ตำแหน่งปัจจุบันของฉัน</button>
       <p id="hospNote"></p>
@@ -116,7 +117,7 @@
     </section>
 
     <section id="advice" class="page">
-      <h2>คำแนะนำการใช้ยา</h2>
+      <h2>💡 คำแนะนำการใช้ยา</h2>
       <p>คำแนะนำการใช้ยาอย่างปลอดภัยตามกระทรวงสาธารณะสุข</p>
 
       <div class="subtabs">
@@ -264,6 +265,31 @@
     <ul id="historyList"></ul>
   </aside>
 
+  <div id="settingsOverlay"></div>
+  <div id="settingsModal" role="dialog" aria-modal="true" aria-label="ตั้งค่า">
+    <div class="settingsTop">
+      <h2>ตั้งค่า</h2>
+      <button id="settingsCloseBtn" aria-label="ปิด">✕</button>
+    </div>
+    <div class="settingsRow">
+      <label for="langSelect">ภาษา</label>
+      <select id="langSelect" class="notranslate" aria-label="เลือกภาษา">
+        <option value="th">🇹🇭 ไทย</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="zh-CN">🇨🇳 中文</option>
+        <option value="ko">🇰🇷 한국어</option>
+        <option value="ms">🇲🇾 Bahasa Melayu</option>
+        <option value="my">🇲🇲 မြန်မာ</option>
+      </select>
+    </div>
+    <div class="settingsRow">
+      <span>อนิเมชั่น</span>
+      <button id="animBtn" aria-label="เปิดหรือปิดอนิเมชั่น">⏸ ปิดอนิเมชั่น</button>
+    </div>
+  </div>
+
+  <div id="google_translate_element"></div>
   <script src="script.js"></script>
 </body>
 </html>
