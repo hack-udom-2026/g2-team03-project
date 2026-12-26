@@ -1,6 +1,7 @@
 export const medicines = [
   {
     "name": "ยาเม็ดลดกรด อะลูมินา-แมกนีเซีย",
+    "name_en": "Aluminum Hydroxide-Magnesium Hydroxide Antacid Tablets",
     "category": "ยาแก้ปวดท้อง ท้องอืด ท้องเฟ้อ",
     "color": "ขาว",
     "use": "บรรเทาอาการจุกเสียด ท้องขึ้น ท้องเฟ้อ และปวดท้องจากกรดในกระเพาะอาหารมาก",
@@ -8,6 +9,7 @@ export const medicines = [
   },
   {
     "name": "ยาน้ำลดกรด อะลูมินา-แมกนีเซีย",
+    "name_en": "Aluminum Hydroxide-Magnesium Hydroxide Antacid Suspension",
     "category": "ยาแก้ปวดท้อง ท้องอืด ท้องเฟ้อ",
     "color": "ขาว",
     "use": "บรรเทาอาการจุกเสียด ท้องขึ้น ท้องเฟ้อ และปวดท้องจากกรดในกระเพาะอาหารมาก",
@@ -15,6 +17,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดแก้ท้องอืด ท้องเฟ้อ โซดามินท์",
+    "name_en": "Simethicone Antiflatulent Tablets",
     "category": "ยาแก้ปวดท้อง ท้องอืด ท้องเฟ้อ",
     "color": "ขาว",
     "use": "แก้ท้องอืด ท้องเฟ้อ ลดอาการจุกเสียดจากกรดมากในกระเพาะอาหาร",
@@ -22,6 +25,7 @@ export const medicines = [
   },
   {
     "name": "ยาขับลม",
+    "name_en": "Carminative Herbal Medicine",
     "category": "ยาแก้ปวดท้อง ท้องอืด ท้องเฟ้อ",
     "color": "ขาว",
     "use": "บรรเทาอาการท้องอืด ท้องขึ้น ท้องเฟ้อ ช่วยขับลมในกระเพาะอาหาร",
@@ -29,6 +33,7 @@ export const medicines = [
   },
   {
     "name": "ยาธาตุน้ำแดง",
+    "name_en": "Traditional Red Antidiarrheal Mixture",
     "category": "ยาแก้ปวดท้อง ท้องอืด ท้องเฟ้อ",
     "color": "แดง",
     "use": "บรรเทาอาการปวดท้อง จุกเสียด ท้องขึ้น และท้องเฟ้อ",
@@ -36,6 +41,7 @@ export const medicines = [
   },
   {
     "name": "ยาทาแก้ท้องอืด ท้องเฟ้อ ทิงเจอร์มหาหิงคุ์",
+    "name_en": "Asafoetida Tincture for Flatulence (Topical)",
     "category": "ยาแก้ปวดท้อง ท้องอืด ท้องเฟ้อ",
     "color": "แดง",
     "use": "ยาทาบรรเทาอาการท้องขึ้น ท้องเฟ้อ และปวดท้องในเด็ก",
@@ -43,6 +49,7 @@ export const medicines = [
   },
   {
     "name": "ยาบรรเทาอาการแสบร้อนกลางอกชนิดเม็ด (กรดไหลย้อน)",
+    "name_en": "Antacid Chewable Tablets for Heartburn (Gastroesophageal Reflux)",
     "category": "ยาแก้ปวดท้อง ท้องอืด ท้องเฟ้อ",
     "color": "ขาว",
     "use": "บรรเทาอาการแสบร้อนกลางอกและอาหารไม่ย่อยจากกรดไหลย้อน",
@@ -50,6 +57,7 @@ export const medicines = [
   },
   {
     "name": "ยาแก้ท้องเสีย ผงน้ำตาลเกลือแร่",
+    "name_en": "Oral Rehydration Salts Powder",
     "category": "ยาแก้ท้องเสีย",
     "color": "ขาว",
     "use": "ชดเชยน้ำและเกลือแร่ที่สูญเสียขณะท้องเสีย ป้องกันภาวะขาดน้ำ",
@@ -57,6 +65,7 @@ export const medicines = [
   },
   {
     "name": "ยาผงถ่านแก้อาการท้องเสีย",
+    "name_en": "Activated Charcoal Antidiarrheal Powder",
     "category": "ยาแก้ท้องเสีย",
     "color": "ดำ",
     "use": "ดูดซับสารพิษและแก้อาการท้องเสีย ท้องเดิน",
@@ -64,6 +73,7 @@ export const medicines = [
   },
   {
     "name": "ยาระบายกลีเซอรีนเหน็บทวารหนักสำหรับเด็ก",
+    "name_en": "Pediatric Glycerin Suppositories",
     "category": "ยาระบาย",
     "color": "ใส",
     "use": "บรรเทาอาการท้องผูกในเด็ก",
@@ -71,6 +81,7 @@ export const medicines = [
   },
   {
     "name": "ยาระบายกลีเซอรีนเหน็บทวารหนักสำหรับผู้ใหญ่",
+    "name_en": "Adult Glycerin Suppositories",
     "category": "ยาระบาย",
     "color": "ใส",
     "use": "บรรเทาอาการท้องผูกในผู้ใหญ่",
@@ -78,6 +89,7 @@ export const medicines = [
   },
   {
     "name": "ยาระบายแมกนีเซีย",
+    "name_en": "Milk of Magnesia Laxative",
     "category": "ยาระบาย",
     "color": "ขาว",
     "use": "ช่วยให้ขับถ่ายง่ายขึ้นเมื่อท้องผูก",
@@ -85,6 +97,7 @@ export const medicines = [
   },
   {
     "name": "ยาระบายมะขามแขก",
+    "name_en": "Senna Laxative Tablets",
     "category": "ยาระบาย",
     "color": "น้ำตาล",
     "use": "ยาระบายบรรเทาอาการท้องผูก",
@@ -92,6 +105,7 @@ export const medicines = [
   },
   {
     "name": "ยาถ่ายพยาธิตัวกลม มีเบนดาโซล",
+    "name_en": "Mebendazole Anthelmintic Tablets",
     "category": "ยาถ่ายพยาธิ",
     "color": "ขาว",
     "use": "รักษาการติดเชื้อพยาธิตัวกลม พยาธิเส้นด้าย",
@@ -99,6 +113,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดพาราเซตามอล 500 มก.",
+    "name_en": "Paracetamol 500 mg Tablets",
     "category": "ยาบรรเทาปวด ลดไข้",
     "color": "ขาว",
     "use": "ลดไข้ แก้ปวดหัว ปวดเมื่อย ปวดกล้ามเนื้อ ปวดฟัน",
@@ -106,6 +121,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดพาราเซตามอล 325 มก.",
+    "name_en": "Paracetamol 325 mg Tablets",
     "category": "ยาบรรเทาปวด ลดไข้",
     "color": "ขาว",
     "use": "ลดไข้ แก้ปวด ขนาดเล็ก เหมาะกับเด็กโตและผู้สูงอายุ",
@@ -113,6 +129,7 @@ export const medicines = [
   },
   {
     "name": "ยาน้ำพาราเซตามอล (ลดไข้สำหรับเด็ก)",
+    "name_en": "Pediatric Paracetamol Oral Suspension",
     "category": "ยาบรรเทาปวด ลดไข้",
     "color": "แดง",
     "use": "ลดไข้ แก้ปวดสำหรับเด็ก",
@@ -120,6 +137,7 @@ export const medicines = [
   },
   {
     "name": "พลาสเตอร์บรรเทาปวด",
+    "name_en": "Pain Relief Medicated Plaster",
     "category": "ยาบรรเทาปวด ลดไข้",
     "color": "ขาว",
     "use": "บรรเทาอาการปวดกล้ามเนื้อ เคล็ด ขัดยอก ฟกช้ำ",
@@ -127,6 +145,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดแก้แพ้ ลดน้ำมูก คลอร์เฟนิรามีน",
+    "name_en": "Chlorpheniramine Antihistamine Tablets",
     "category": "ยาแก้แพ้ ลดน้ำมูก",
     "color": "ฟ้า",
     "use": "แก้อาการแพ้ คัน น้ำมูกไหล ลมพิษ",
@@ -134,6 +153,7 @@ export const medicines = [
   },
   {
     "name": "ยาน้ำแก้ไอขับเสมหะสำหรับเด็ก",
+    "name_en": "Pediatric Cough and Expectorant Syrup",
     "category": "ยาแก้ไอ ขับเสมหะ",
     "color": "แดง",
     "use": "ละลายเสมหะ บรรเทาอาการไอมีเสมหะในเด็ก",
@@ -141,6 +161,7 @@ export const medicines = [
   },
   {
     "name": "ยาแก้ไอน้ำดำ",
+    "name_en": "Black Cough Mixture (Ya Kae Ai Nam Dam)",
     "category": "ยาแก้ไอ ขับเสมหะ",
     "color": "ดำ",
     "use": "บรรเทาอาการไอ ละลายเสมหะ",
@@ -148,6 +169,7 @@ export const medicines = [
   },
   {
     "name": "ยาดมแก้วิงเวียน แก้คัดจมูก",
+    "name_en": "Herbal Inhaler for Dizziness and Nasal Congestion",
     "category": "ยาแก้วิงเวียน คัดจมูก",
     "color": "ใส",
     "use": "สูดดมบรรเทาอาการวิงเวียน หน้ามืด คัดจมูก",
@@ -155,6 +177,7 @@ export const medicines = [
   },
   {
     "name": "ยาทาระเหยบรรเทาอาการคัดจมูกชนิดขี้ผึ้ง",
+    "name_en": "Mentholated Balm for Nasal Congestion",
     "category": "ยาแก้วิงเวียน คัดจมูก",
     "color": "ขาว",
     "use": "ยาทาบรรเทาอาการคัดจมูก หายใจไม่สะดวก",
@@ -162,6 +185,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดแก้เมารถ เมาเรือ ไดเมนไฮดริเนท",
+    "name_en": "Dimenhydrinate Motion Sickness Tablets",
     "category": "ยาแก้เมารถ เมาเรือ",
     "color": "ขาว",
     "use": "แก้อาการเมารถ เมาเรือ เมาเครื่องบิน",
@@ -169,6 +193,7 @@ export const medicines = [
   },
   {
     "name": "ยาล้างตา",
+    "name_en": "Eye Wash Solution",
     "category": "ยาสำหรับโรคตา",
     "color": "ใส",
     "use": "ล้างฝุ่นละออง สิ่งแปลกปลอมหรือสารระคายเคืองออกจากตา",
@@ -176,6 +201,7 @@ export const medicines = [
   },
   {
     "name": "ยาเจนเชี่ยนไวโอเลต (สีเขียวอมฟ้า)",
+    "name_en": "Gentian Violet Solution",
     "category": "ยาสำหรับโรคปากและลำคอ",
     "color": "ม่วง",
     "use": "รักษาแผลในปากและปากนกกระติ๊ดในทารก",
@@ -183,6 +209,7 @@ export const medicines = [
   },
   {
     "name": "ยาแก้ปวดฟัน",
+    "name_en": "Toothache Relief Medicine",
     "category": "ยาสำหรับโรคปากและลำคอ",
     "color": "น้ำตาล",
     "use": "บรรเทาอาการปวดฟันชั่วคราว",
@@ -190,6 +217,7 @@ export const medicines = [
   },
   {
     "name": "ยาอมบรรเทาอาการเจ็บคอ",
+    "name_en": "Throat Lozenge",
     "category": "ยาสำหรับโรคปากและลำคอ",
     "color": "ส้ม",
     "use": "ยาอมบรรเทาอาการเจ็บคอ เสียงแหบ ระคายคอ",
@@ -197,6 +225,7 @@ export const medicines = [
   },
   {
     "name": "ยาใส่แผล โพวิโดน-ไอโอดีน",
+    "name_en": "Povidone-Iodine Antiseptic Solution",
     "category": "ยาใส่แผล ล้างแผล",
     "color": "น้ำตาล",
     "use": "ฆ่าเชื้อ ทำความสะอาดแผลสด แผลถลอก ป้องกันการติดเชื้อ",
@@ -204,6 +233,7 @@ export const medicines = [
   },
   {
     "name": "ยาเอทิลแอลกอฮอล์ 70% (แอลกอฮอล์เช็ดถู)",
+    "name_en": "Ethyl Alcohol 70% Antiseptic",
     "category": "ยาใส่แผล ล้างแผล",
     "color": "ใส",
     "use": "ฆ่าเชื้อที่ผิวหนังก่อนฉีดยาหรือก่อนทำแผล",
@@ -211,6 +241,7 @@ export const medicines = [
   },
   {
     "name": "น้ำเกลือล้างแผล",
+    "name_en": "Normal Saline Wound Wash",
     "category": "ยาใส่แผล ล้างแผล",
     "color": "ใส",
     "use": "ล้างแผลและชะล้างสิ่งสกปรกออกจากแผล",
@@ -218,6 +249,7 @@ export const medicines = [
   },
   {
     "name": "น้ำยาฆ่าเชื้อโรค คลอร์เฮกซิดีน",
+    "name_en": "Chlorhexidine Antiseptic Solution",
     "category": "ยาใส่แผล ล้างแผล",
     "color": "ชมพู",
     "use": "ยาฆ่าเชื้อสำหรับล้างแผลและทำความสะอาดผิวหนัง",
@@ -225,6 +257,7 @@ export const medicines = [
   },
   {
     "name": "ยาหม่องชนิดขี้ผึ้ง",
+    "name_en": "Herbal Balm Ointment",
     "category": "ยาบรรเทาปวดกล้ามเนื้อ แมลงกัดต่อย",
     "color": "ขาว",
     "use": "บรรเทาอาการปวดกล้ามเนื้อ เคล็ด ขัดยอก แมลงกัดต่อย",
@@ -232,6 +265,7 @@ export const medicines = [
   },
   {
     "name": "ยาทาแก้ผดผื่นคัน คาลาไมน์",
+    "name_en": "Calamine Lotion",
     "category": "ยาสำหรับโรคผิวหนัง",
     "color": "ชมพู",
     "use": "บรรเทาอาการผด ผื่น คัน จากแมลงกัดต่อย หัด สุกใส",
@@ -239,6 +273,7 @@ export const medicines = [
   },
   {
     "name": "ยารักษาหิดเหา เบนซิลเบนโซเอต",
+    "name_en": "Benzyl Benzoate Lotion for Scabies and Lice",
     "category": "ยาสำหรับโรคผิวหนัง",
     "color": "ขาว",
     "use": "รักษาหิดและเหา",
@@ -246,6 +281,7 @@ export const medicines = [
   },
   {
     "name": "ยารักษากลากเกลื้อน น้ำกัดเท้า",
+    "name_en": "Antifungal Cream for Ringworm and Athlete's Foot",
     "category": "ยาสำหรับโรคผิวหนัง",
     "color": "ใส",
     "use": "รักษากลาก เกลื้อน และน้ำกัดเท้าที่เกิดจากเชื้อรา",
@@ -253,6 +289,7 @@ export const medicines = [
   },
   {
     "name": "ยาวิตามินบีรวม ชนิดเม็ด",
+    "name_en": "Vitamin B Complex Tablets",
     "category": "ยาบำรุงร่างกาย",
     "color": "เหลือง",
     "use": "บำรุงร่างกาย บรรเทาปากเป็นแผล แตกตรงมุมปาก",
@@ -260,6 +297,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดวิตามินซี",
+    "name_en": "Vitamin C Tablets",
     "category": "ยาบำรุงร่างกาย",
     "color": "ส้ม",
     "use": "บำรุงร่างกาย ช่วยเสริมภูมิคุ้มกัน ป้องกันเลือดออกตามไรฟัน",
@@ -267,6 +305,7 @@ export const medicines = [
   },
   {
     "name": "ยาบำรุงโลหิต เฟอร์รัส ซัลเฟต",
+    "name_en": "Ferrous Sulfate Iron Supplement",
     "category": "ยาบำรุงร่างกาย",
     "color": "แดง",
     "use": "รักษาโรคโลหิตจางจากการขาดธาตุเหล็ก",
@@ -274,6 +313,7 @@ export const medicines = [
   },
   {
     "name": "น้ำมันตับปลา ชนิดแคปซูล",
+    "name_en": "Cod Liver Oil Capsules",
     "category": "ยาบำรุงร่างกาย",
     "color": "เหลือง",
     "use": "บำรุงร่างกาย เป็นแหล่งวิตามินเอและวิตามินดี",
@@ -281,6 +321,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดไอบูโพรเฟน 200 มก.",
+    "name_en": "Ibuprofen 200 mg Tablets",
     "category": "ยาบรรเทาปวด ลดไข้",
     "color": "ขาว",
     "use": "ลดไข้ แก้ปวด ลดการอักเสบ ปวดประจำเดือน",
@@ -288,6 +329,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดไอบูโพรเฟน 400 มก.",
+    "name_en": "Ibuprofen 400 mg Tablets",
     "category": "ยาบรรเทาปวด ลดไข้",
     "color": "ขาว",
     "use": "บรรเทาปวดรุนแรงขึ้น เช่น ปวดฟัน ปวดกล้ามเนื้อ",
@@ -295,6 +337,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดแอสไพริน 81 มก.",
+    "name_en": "Aspirin 81 mg Tablets",
     "category": "ยาบรรเทาปวด ลดไข้",
     "color": "ขาว",
     "use": "ช่วยป้องกันการเกาะตัวของเกล็ดเลือดตามคำสั่งแพทย์",
@@ -302,6 +345,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดไดโคลฟีแนค",
+    "name_en": "Diclofenac Tablets",
     "category": "ยาบรรเทาปวด ลดไข้",
     "color": "ขาว",
     "use": "บรรเทาปวดข้อ ปวดกล้ามเนื้อ และข้ออักเสบ",
@@ -309,6 +353,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดพาราเซตามอล ชนิดออกฤทธิ์นาน",
+    "name_en": "Paracetamol Extended-Release Tablets",
     "category": "ยาบรรเทาปวด ลดไข้",
     "color": "ขาว",
     "use": "ลดไข้และบรรเทาปวดต่อเนื่องนานขึ้น",
@@ -316,6 +361,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดแก้แพ้ ซีทิริซีน",
+    "name_en": "Cetirizine Antihistamine Tablets",
     "category": "ยาแก้แพ้ ลดน้ำมูก",
     "color": "ขาว",
     "use": "แก้อาการแพ้ คัน น้ำมูกไหล โดยไม่ง่วงนอน",
@@ -323,6 +369,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดแก้แพ้ ลอราทาดีน",
+    "name_en": "Loratadine Antihistamine Tablets",
     "category": "ยาแก้แพ้ ลดน้ำมูก",
     "color": "ขาว",
     "use": "บรรเทาอาการแพ้ ผื่นคัน น้ำมูกไหล",
@@ -330,6 +377,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดแก้แพ้ ไดเฟนไฮดรามีน",
+    "name_en": "Diphenhydramine Antihistamine Tablets",
     "category": "ยาแก้แพ้ ลดน้ำมูก",
     "color": "ขาว",
     "use": "แก้แพ้ คัน ลมพิษ และช่วยให้นอนหลับ",
@@ -337,6 +385,7 @@ export const medicines = [
   },
   {
     "name": "ยาน้ำแก้แพ้ คลอร์เฟนิรามีน",
+    "name_en": "Chlorpheniramine Oral Syrup",
     "category": "ยาแก้แพ้ ลดน้ำมูก",
     "color": "แดง",
     "use": "แก้อาการแพ้ น้ำมูกไหล สำหรับเด็กและผู้ใหญ่",
@@ -344,6 +393,7 @@ export const medicines = [
   },
   {
     "name": "ยาสเปรย์พ่นจมูกแก้คัดจมูก",
+    "name_en": "Decongestant Nasal Spray",
     "category": "ยาแก้วิงเวียน คัดจมูก",
     "color": "ขาว",
     "use": "บรรเทาอาการคัดจมูกจากหวัดหรือภูมิแพ้",
@@ -351,6 +401,7 @@ export const medicines = [
   },
   {
     "name": "ยาน้ำแก้หวัดสำหรับเด็ก",
+    "name_en": "Pediatric Cold and Cough Syrup",
     "category": "ยาแก้ไอ ขับเสมหะ",
     "color": "แดง",
     "use": "บรรเทาอาการหวัด คัดจมูก มีน้ำมูก และไอ",
@@ -358,6 +409,7 @@ export const medicines = [
   },
   {
     "name": "ยาอมแก้ไอ ขิงผสมน้ำผึ้ง",
+    "name_en": "Ginger and Honey Cough Lozenges",
     "category": "ยาสำหรับโรคปากและลำคอ",
     "color": "เหลือง",
     "use": "บรรเทาอาการเจ็บคอ ไอแห้ง ระคายคอ",
@@ -365,6 +417,7 @@ export const medicines = [
   },
   {
     "name": "ยาน้ำแก้ไอผสมน้ำผึ้ง",
+    "name_en": "Honey Cough Syrup",
     "category": "ยาแก้ไอ ขับเสมหะ",
     "color": "เหลือง",
     "use": "บรรเทาอาการไอแห้ง ระคายคอ",
@@ -372,6 +425,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดขับเสมหะ บรอมเฮกซีน",
+    "name_en": "Bromhexine Expectorant Tablets",
     "category": "ยาแก้ไอ ขับเสมหะ",
     "color": "ขาว",
     "use": "ละลายเสมหะ บรรเทาอาการไอมีเสมหะ",
@@ -379,6 +433,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดบรรเทาอาการไอ",
+    "name_en": "Cough Relief Tablets",
     "category": "ยาแก้ไอ ขับเสมหะ",
     "color": "ขาว",
     "use": "บรรเทาอาการไอแห้ง",
@@ -386,6 +441,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดบรรเทาอาการปวดเกร็งช่องท้อง",
+    "name_en": "Antispasmodic Tablets for Abdominal Cramps",
     "category": "ยาแก้ปวดท้อง ท้องอืด ท้องเฟ้อ",
     "color": "ขาว",
     "use": "บรรเทาอาการปวดเกร็งในช่องท้องและปวดประจำเดือน",
@@ -393,6 +449,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดลดกรด ฟาโมทิดีน",
+    "name_en": "Famotidine Antacid Tablets",
     "category": "ยารักษาโรคกระเพาะ",
     "color": "ขาว",
     "use": "ลดการหลั่งกรดในกระเพาะ บรรเทาแสบร้อนกลางอก",
@@ -400,6 +457,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดลดกรด โอเมพราโซล",
+    "name_en": "Omeprazole Acid Reducer Tablets",
     "category": "ยารักษาโรคกระเพาะ",
     "color": "ขาว",
     "use": "รักษาแผลในกระเพาะและกรดไหลย้อน",
@@ -407,6 +465,7 @@ export const medicines = [
   },
   {
     "name": "ยาน้ำลดกรด แมกนีเซีย-อะลูมินา",
+    "name_en": "Magnesium-Aluminum Antacid Suspension",
     "category": "ยาแก้ปวดท้อง ท้องอืด ท้องเฟ้อ",
     "color": "ขาว",
     "use": "บรรเทาอาการแสบร้อนกลางอกและท้องอืด",
@@ -414,6 +473,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดแก้ท้องเสีย โลเปอราไมด์",
+    "name_en": "Loperamide Antidiarrheal Tablets",
     "category": "ยาแก้ท้องเสีย",
     "color": "ขาว",
     "use": "บรรเทาอาการท้องเสียเฉียบพลัน",
@@ -421,6 +481,7 @@ export const medicines = [
   },
   {
     "name": "ยาแก้ท้องเสียชนิดแคปซูล",
+    "name_en": "Antidiarrheal Capsules",
     "category": "ยาแก้ท้องเสีย",
     "color": "น้ำตาล",
     "use": "บรรเทาอาการท้องเสีย",
@@ -428,6 +489,7 @@ export const medicines = [
   },
   {
     "name": "ยาน้ำแก้ท้องเสียสำหรับเด็ก",
+    "name_en": "Pediatric Antidiarrheal Syrup",
     "category": "ยาแก้ท้องเสีย",
     "color": "ขาว",
     "use": "บรรเทาอาการท้องเสียในเด็ก",
@@ -435,6 +497,7 @@ export const medicines = [
   },
   {
     "name": "ยาระบายชนิดน้ำ แล็กทูโลส",
+    "name_en": "Lactulose Oral Laxative Solution",
     "category": "ยาระบาย",
     "color": "ใส",
     "use": "บรรเทาอาการท้องผูก",
@@ -442,6 +505,7 @@ export const medicines = [
   },
   {
     "name": "ยาระบายไฟเบอร์",
+    "name_en": "Fiber Laxative Powder",
     "category": "ยาระบาย",
     "color": "ขาว",
     "use": "เพิ่มกากใย บรรเทาอาการท้องผูก",
@@ -449,6 +513,7 @@ export const medicines = [
   },
   {
     "name": "ยาระบายมะขามแขกชนิดน้ำ",
+    "name_en": "Senna Liquid Laxative",
     "category": "ยาระบาย",
     "color": "น้ำตาล",
     "use": "บรรเทาอาการท้องผูก",
@@ -456,6 +521,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดบรรเทาอาการปัสสาวะแสบขัด",
+    "name_en": "Urinary Discomfort Relief Tablets",
     "category": "ยาระบบทางเดินปัสสาวะ",
     "color": "ส้ม",
     "use": "บรรเทาอาการปัสสาวะแสบขัด",
@@ -463,6 +529,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดกลูโคซามีน",
+    "name_en": "Glucosamine Tablets",
     "category": "ยาบำรุงข้อและกระดูก",
     "color": "ขาว",
     "use": "บรรเทาปวดข้อ เสริมสร้างกระดูกอ่อน",
@@ -470,6 +537,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดแคลเซียม",
+    "name_en": "Calcium Tablets",
     "category": "ยาบำรุงข้อและกระดูก",
     "color": "ขาว",
     "use": "เสริมสร้างกระดูกและฟัน",
@@ -477,6 +545,7 @@ export const medicines = [
   },
   {
     "name": "ยาวิตามินดี ชนิดแคปซูล",
+    "name_en": "Vitamin D Capsules",
     "category": "ยาบำรุงข้อและกระดูก",
     "color": "เหลือง",
     "use": "ช่วยดูดซึมแคลเซียมและเสริมสร้างกระดูก",
@@ -484,6 +553,7 @@ export const medicines = [
   },
   {
     "name": "ยาวิตามินอี ชนิดแคปซูล",
+    "name_en": "Vitamin E Capsules",
     "category": "ยาบำรุงร่างกาย",
     "color": "เหลือง",
     "use": "บำรุงผิวพรรณและต้านอนุมูลอิสระ",
@@ -491,6 +561,7 @@ export const medicines = [
   },
   {
     "name": "ยาวิตามินบีรวมชนิดน้ำ",
+    "name_en": "Vitamin B Complex Syrup",
     "category": "ยาบำรุงร่างกาย",
     "color": "เหลือง",
     "use": "บำรุงระบบประสาทและกล้ามเนื้อ",
@@ -498,6 +569,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดวิตามินซี 1000 มก.",
+    "name_en": "Vitamin C 1000 mg Tablets",
     "category": "ยาบำรุงร่างกาย",
     "color": "ส้ม",
     "use": "เสริมภูมิคุ้มกันและต้านอนุมูลอิสระ",
@@ -505,6 +577,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดสังกะสี",
+    "name_en": "Zinc Tablets",
     "category": "ยาบำรุงร่างกาย",
     "color": "ขาว",
     "use": "เสริมภูมิคุ้มกันและบำรุงผิวหนัง",
@@ -512,6 +585,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดโพแทสเซียมคลอไรด์",
+    "name_en": "Potassium Chloride Tablets",
     "category": "ยาเกลือแร่",
     "color": "ขาว",
     "use": "ชดเชยโพแทสเซียมในร่างกาย",
@@ -519,6 +593,7 @@ export const medicines = [
   },
   {
     "name": "ยาน้ำเกลือแร่สำหรับเด็ก",
+    "name_en": "Pediatric Oral Rehydration Solution",
     "category": "ยาแก้ท้องเสีย",
     "color": "ใส",
     "use": "ชดเชยน้ำและเกลือแร่ในเด็ก",
@@ -526,6 +601,7 @@ export const medicines = [
   },
   {
     "name": "ยาดมสมุนไพร",
+    "name_en": "Herbal Inhaler",
     "category": "ยาแก้วิงเวียน คัดจมูก",
     "color": "เขียว",
     "use": "บรรเทาอาการวิงเวียน หน้ามืด คัดจมูก",
@@ -533,6 +609,7 @@ export const medicines = [
   },
   {
     "name": "ยาหม่องสมุนไพร",
+    "name_en": "Herbal Balm",
     "category": "ยาบรรเทาปวดกล้ามเนื้อ แมลงกัดต่อย",
     "color": "เขียว",
     "use": "บรรเทาปวดกล้ามเนื้อ เคล็ด ขัดยอก",
@@ -540,6 +617,7 @@ export const medicines = [
   },
   {
     "name": "ยาสเปรย์บรรเทาปวดกล้ามเนื้อ",
+    "name_en": "Muscle Pain Relief Spray",
     "category": "ยาบรรเทาปวดกล้ามเนื้อ แมลงกัดต่อย",
     "color": "ใส",
     "use": "บรรเทาปวดกล้ามเนื้อแบบเย็น",
@@ -547,6 +625,7 @@ export const medicines = [
   },
   {
     "name": "ยาเจลแก้แมลงกัดต่อย",
+    "name_en": "Insect Bite Relief Gel",
     "category": "ยาบรรเทาปวดกล้ามเนื้อ แมลงกัดต่อย",
     "color": "ใส",
     "use": "บรรเทาอาการคัน แสบร้อนจากแมลงกัดต่อย",
@@ -554,6 +633,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดแก้ผื่นลมพิษ",
+    "name_en": "Hives and Allergy Tablets",
     "category": "ยาแก้แพ้ ลดน้ำมูก",
     "color": "ขาว",
     "use": "บรรเทาผื่นลมพิษและอาการคัน",
@@ -561,6 +641,7 @@ export const medicines = [
   },
   {
     "name": "ยาครีมรักษาผื่นแพ้",
+    "name_en": "Allergy Rash Cream",
     "category": "ยาสำหรับโรคผิวหนัง",
     "color": "ขาว",
     "use": "บรรเทาอาการผื่นแดง คัน อักเสบ",
@@ -568,6 +649,7 @@ export const medicines = [
   },
   {
     "name": "ยาขี้ผึ้งรักษาแผลถลอก",
+    "name_en": "Abrasion Healing Ointment",
     "category": "ยาใส่แผล ล้างแผล",
     "color": "ขาว",
     "use": "ป้องกันการติดเชื้อและช่วยให้แผลหายเร็ว",
@@ -575,6 +657,7 @@ export const medicines = [
   },
   {
     "name": "ยาโพวิโดน-ไอโอดีน ชนิดสเปรย์",
+    "name_en": "Povidone-Iodine Antiseptic Spray",
     "category": "ยาใส่แผล ล้างแผล",
     "color": "น้ำตาล",
     "use": "ฆ่าเชื้อที่แผลสดและแผลถลอก",
@@ -582,6 +665,7 @@ export const medicines = [
   },
   {
     "name": "ยาไฮโดรเจนเปอร์ออกไซด์ 3%",
+    "name_en": "Hydrogen Peroxide 3% Solution",
     "category": "ยาใส่แผล ล้างแผล",
     "color": "ใส",
     "use": "ทำความสะอาดแผลและฆ่าเชื้อ",
@@ -589,6 +673,7 @@ export const medicines = [
   },
   {
     "name": "ยาหยอดตาแก้แพ้",
+    "name_en": "Allergy Eye Drops",
     "category": "ยาสำหรับโรคตา",
     "color": "ใส",
     "use": "บรรเทาอาการตาแดง คัน จากภูมิแพ้",
@@ -596,6 +681,7 @@ export const medicines = [
   },
   {
     "name": "ยาหยอดตาบรรเทาอาการตาแห้ง",
+    "name_en": "Dry Eye Lubricant Drops",
     "category": "ยาสำหรับโรคตา",
     "color": "ใส",
     "use": "บรรเทาอาการตาแห้งและระคายเคืองตา",
@@ -603,6 +689,7 @@ export const medicines = [
   },
   {
     "name": "ยาเจลแก้ปากเปื่อย",
+    "name_en": "Mouth Ulcer Gel",
     "category": "ยาสำหรับโรคปากและลำคอ",
     "color": "ใส",
     "use": "บรรเทาแผลในปากและอาการปากเปื่อย",
@@ -610,6 +697,7 @@ export const medicines = [
   },
   {
     "name": "ยาอมแก้เจ็บคอ ชนิดไม่มีน้ำตาล",
+    "name_en": "Sugar-Free Throat Lozenges",
     "category": "ยาสำหรับโรคปากและลำคอ",
     "color": "ใส",
     "use": "บรรเทาอาการเจ็บคอและระคายคอ",
@@ -617,6 +705,7 @@ export const medicines = [
   },
   {
     "name": "ยาเม็ดแก้เมารถ ชนิดเคี้ยว",
+    "name_en": "Chewable Motion Sickness Tablets",
     "category": "ยาแก้เมารถ เมาเรือ",
     "color": "ขาว",
     "use": "ป้องกันและบรรเทาอาการเมารถ",
@@ -624,6 +713,7 @@ export const medicines = [
   },
   {
     "name": "ยาดมแก้เมารถ",
+    "name_en": "Motion Sickness Inhaler",
     "category": "ยาแก้เมารถ เมาเรือ",
     "color": "เขียว",
     "use": "บรรเทาอาการวิงเวียนและเมารถ",

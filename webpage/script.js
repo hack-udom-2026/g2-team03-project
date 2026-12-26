@@ -1,5 +1,10 @@
 // JavaScript: สิ่งที่เกิดขึ้นตอนกด
 
+// หน้าต้อนรับก่อนเข้าสู่เว็บไซต์
+document.getElementById("enterBtn").addEventListener("click", () => {
+  document.getElementById("welcome").classList.add("hidden");
+});
+
 // สลับแท็บ
 const tabs = document.querySelectorAll(".tab");
 const pages = document.querySelectorAll(".page");
@@ -129,11 +134,13 @@ document.getElementById("medSearchBtn").addEventListener("click", () => {
   }
   const med = medicines.find((m) => {
     const n = m.name.toLowerCase();
-    return n.includes(word) || word.includes(n);
+    const en = (m.name_en || "").toLowerCase();
+    return n.includes(word) || word.includes(n) || (en && (en.includes(word) || word.includes(en)));
   });
   medNameResult.innerHTML = med
     ? '<div class="medResult"><div class="medPic">' + medSvg(med) + '</div><div class="medInfo"><strong>' +
-      med.name + "</strong><p>สรรพคุณ: " + med.use + "</p><p>วิธีใช้: " + med.how + "</p></div></div>"
+      med.name + "</strong>" + (med.name_en ? '<span class="medEn">' + med.name_en + "</span>" : "") +
+      "<p>สรรพคุณ: " + med.use + "</p><p>วิธีใช้: " + med.how + "</p></div></div>"
     : "ไม่พบข้อมูลยานี้";
   addHistory("med", med ? "ค้นชื่อยา พบ " + med.name : "ค้นชื่อยา " + word + " ไม่พบข้อมูล");
 });
@@ -144,6 +151,28 @@ document.getElementById("medName").addEventListener("keydown", (e) => {
 
 // ระบบตรวจสอบอาการ (แสดงทุกอาการในหน้าเดียว แยกโซนฉุกเฉิน/ทั่วไป)
 const symptomZones = [
+  {
+    title: "อาการทั่วไป",
+    critical: false,
+    groups: [
+      {
+        name: "ไข้/ปวดหัว",
+        items: ["มีไข้ต่ำๆ ตัวร้อน", "ปวดหัว ปวดเมื่อยตามตัว", "เวียนศีรษะ หน้ามืดเล็กน้อย (ไม่หมดสติ)"],
+      },
+      {
+        name: "ทางเดินหายใจทั่วไป",
+        items: ["คัดจมูก น้ำมูกไหล เจ็บคอ ไอ"],
+      },
+      {
+        name: "ระบบทางเดินอาหาร",
+        items: ["ท้องเสีย ปวดท้องเล็กน้อย", "คลื่นไส้ อาเจียนเล็กน้อย", "แสบท้อง ท้องอืด กรดไหลย้อน"],
+      },
+      {
+        name: "ผิวหนัง/กล้ามเนื้อ",
+        items: ["ผื่นคันเล็กน้อย แมลงสัตว์กัดต่อย", "ปวดหลัง ปวดข้อ กล้ามเนื้อเคล็ด"],
+      },
+    ],
+  },
   {
     title: "อาการวิกฤต",
     critical: true,
@@ -181,28 +210,6 @@ const symptomZones = [
       {
         name: "ท้องและการตั้งครรภ์",
         items: ["ปวดท้องรุนแรงมาก กดเจ็บ ท้องแข็ง", "ตกเลือด หรือมีปัญหาฉุกเฉินในการตั้งครรภ์"],
-      },
-    ],
-  },
-  {
-    title: "อาการทั่วไป",
-    critical: false,
-    groups: [
-      {
-        name: "ไข้/ปวดหัว",
-        items: ["มีไข้ต่ำๆ ตัวร้อน", "ปวดหัว ปวดเมื่อยตามตัว", "เวียนศีรษะ หน้ามืดเล็กน้อย (ไม่หมดสติ)"],
-      },
-      {
-        name: "ทางเดินหายใจทั่วไป",
-        items: ["คัดจมูก น้ำมูกไหล เจ็บคอ ไอ"],
-      },
-      {
-        name: "ระบบทางเดินอาหาร",
-        items: ["ท้องเสีย ปวดท้องเล็กน้อย", "คลื่นไส้ อาเจียนเล็กน้อย", "แสบท้อง ท้องอืด กรดไหลย้อน"],
-      },
-      {
-        name: "ผิวหนัง/กล้ามเนื้อ",
-        items: ["ผื่นคันเล็กน้อย แมลงสัตว์กัดต่อย", "ปวดหลัง ปวดข้อ กล้ามเนื้อเคล็ด"],
       },
     ],
   },

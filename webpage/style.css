@@ -35,7 +35,7 @@ html {
 
 body {
   font-family: var(--sans);
-  font-size: clamp(14.5px, 0.2vw + 14.1px, 16px);
+  font-size: clamp(15.5px, 0.22vw + 15px, 17.5px);
   line-height: 1.85;
   color: var(--ink);
   background: var(--bg);
@@ -68,9 +68,9 @@ a {
 }
 
 .topbarInner {
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 12px clamp(16px, 3vw, 32px);
+  padding: 16px clamp(18px, 3vw, 40px);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -78,7 +78,7 @@ a {
 
 #healthcheck {
   margin: 0;
-  font-size: clamp(19px, 2vw, 22px);
+  font-size: clamp(24px, 2.6vw, 32px);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -110,10 +110,10 @@ nav::-webkit-scrollbar {
   border: none;
   border-radius: 999px;
   margin: 0;
-  padding: 9px 18px;
+  padding: 11px 24px;
   cursor: pointer;
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--muted);
   white-space: nowrap;
@@ -133,8 +133,8 @@ nav::-webkit-scrollbar {
 }
 
 #historyBtn {
-  width: 42px;
-  height: 42px;
+  width: 50px;
+  height: 50px;
   padding: 0;
   margin: 0;
   flex: none;
@@ -153,17 +153,19 @@ nav::-webkit-scrollbar {
 }
 
 main {
-  max-width: 1280px;
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: clamp(20px, 4vw, 40px) clamp(16px, 3.5vw, 32px) 80px;
+  padding: clamp(28px, 4.5vw, 56px) clamp(18px, 3.5vw, 44px) 100px;
 }
 
 .page {
   display: none;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: clamp(20px, 2.5vw, 28px);
-  padding: clamp(22px, 4vw, 48px);
+  border-radius: clamp(24px, 2.5vw, 32px);
+  padding: clamp(28px, 4.5vw, 64px);
   box-shadow: var(--shadow);
 }
 
@@ -184,8 +186,8 @@ main {
 }
 
 h2 {
-  margin: 0 0 10px;
-  font-size: clamp(24px, 3vw, 34px);
+  margin: 0 0 14px;
+  font-size: clamp(28px, 3.4vw, 42px);
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -193,32 +195,174 @@ h2 {
 }
 
 .page p {
-  margin: 8px 0;
-  font-size: 15px;
+  margin: 10px 0;
+  font-size: 16.5px;
   color: #3d534b;
 }
 
 .page h2 + p {
   color: var(--muted);
-  font-size: clamp(14.5px, 1.3vw, 16px);
+  font-size: clamp(16px, 1.3vw, 18px);
   max-width: 72ch;
 }
 
 .hero {
-  max-width: 680px;
-  margin: clamp(4px, 2vw, 12px) auto clamp(24px, 4vw, 40px);
+  max-width: 760px;
+  margin: clamp(4px, 2vw, 12px) auto clamp(28px, 4vw, 48px);
   text-align: center;
 }
 
 .hero h2 {
-  font-size: clamp(30px, 5vw, 44px);
-  margin-bottom: 8px;
+  font-size: clamp(36px, 5.5vw, 56px);
+  margin-bottom: 10px;
 }
 
 .hero p {
   margin: 0;
-  font-size: clamp(15px, 1.6vw, 17px);
+  font-size: clamp(16.5px, 1.6vw, 19px);
   color: var(--muted);
+}
+
+#welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  background: var(--bg);
+}
+
+#welcome.hidden {
+  display: none;
+}
+
+.floatIcons {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floatIcons .fi {
+  position: absolute;
+  font-size: clamp(30px, 4.5vw, 56px);
+  line-height: 1;
+  opacity: 0.32;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.floatIcons .fi1 {
+  top: 12%;
+  left: 4%;
+  animation-duration: 15s;
+}
+
+.floatIcons .fi2 {
+  top: 20%;
+  right: 6%;
+  animation-duration: 19s;
+  animation-delay: -4s;
+}
+
+.floatIcons .fi3 {
+  top: 46%;
+  left: 3%;
+  animation-duration: 21s;
+  animation-delay: -8s;
+}
+
+.floatIcons .fi4 {
+  top: 52%;
+  right: 4%;
+  animation-duration: 17s;
+  animation-delay: -2s;
+}
+
+.floatIcons .fi5 {
+  bottom: 18%;
+  left: 8%;
+  animation-duration: 20s;
+  animation-delay: -11s;
+}
+
+.floatIcons .fi6 {
+  bottom: 22%;
+  right: 8%;
+  animation-duration: 14s;
+  animation-delay: -6s;
+}
+
+.floatIcons .fi7 {
+  bottom: 8%;
+  left: 44%;
+  animation-duration: 18s;
+  animation-delay: -9s;
+}
+
+.floatIcons .fi8 {
+  top: 8%;
+  left: 48%;
+  animation-duration: 22s;
+  animation-delay: -13s;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) rotate(-8deg) scale(1);
+  }
+  50% {
+    transform: translate(44px, -34px) rotate(10deg) scale(1.1);
+  }
+  100% {
+    transform: translate(-34px, 36px) rotate(-6deg) scale(0.94);
+  }
+}
+
+.welcomeBox {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  padding: clamp(28px, 5vw, 48px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: clamp(20px, 2.5vw, 28px);
+  box-shadow: var(--shadow);
+}
+
+.welcomeLabel {
+  margin: 0;
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--green);
+}
+
+.welcomeBox h2 {
+  margin: 4px 0 12px;
+  font-size: clamp(40px, 7vw, 64px);
+}
+
+.welcomeBox p {
+  margin: 10px 0;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+#enterBtn {
+  margin-top: 20px;
+  padding: 14px 34px;
+  background: var(--green);
+  border: none;
+  color: #ffffff;
+  font-size: 15.5px;
+}
+
+#enterBtn:hover {
+  background: var(--green-dark);
+  color: #ffffff;
 }
 
 button {
@@ -373,6 +517,13 @@ input[type="text"]:focus {
   display: block;
   font-size: 17px;
   color: var(--green-deep);
+}
+
+.medEn {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: var(--muted);
 }
 
 .medInfo p {
